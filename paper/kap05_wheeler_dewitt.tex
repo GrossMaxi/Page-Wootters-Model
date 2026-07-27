@@ -1,0 +1,142 @@
+% =====================================================================
+% Kapitel 5 — Die Wheeler-DeWitt-Gleichung
+% Rohentwurf. Alle Referenzen dieses Kapitels (ADM, DeWitt, Wheeler,
+% Isham, Kuchař) sind verifiziert (2026-07-25), keine [PRÜFEN]-Marken.
+% Keine Zahlen aus Rechnungen; rein konzeptionell.
+% =====================================================================
+\chapter{Die Wheeler--DeWitt-Gleichung}
+\label{kap:wdw}
+
+Die Kapitel \ref{kap:zwei-theorien}--\ref{kap:quantisierung} haben zwei Befunde nebeneinandergestellt: Die
+allgemeine Relativitätstheorie behandelt die Raumzeit als dynamisches
+Feld ohne äußere Bühne, und der störungstheoretische Weg, dieses Feld zu
+quantisieren, versagt an der Planck-Skala. Wer die Gravitation dennoch
+quantisieren will, braucht einen Zugang, der nicht auf einer festen
+Hintergrundraumzeit aufbaut. Der historisch einflussreichste Versuch ist
+die \emph{kanonische} Quantisierung. Dieses Kapitel skizziert ihren Weg
+bis zu der Gleichung, die dem Rechenteil dieser Arbeit ihre Struktur
+vorgibt --- und zu dem Problem, das er untersucht.
+
+% ---------------------------------------------------------------------
+\section{Kanonische Quantisierung und die Zwangsbedingung}
+\label{sec:kanonische-quantisierung}
+
+Die kanonische Quantisierung folgt einem Rezept, das sich in der
+gewöhnlichen Quantenmechanik bewährt hat: Man bringt die klassische
+Theorie zunächst in Hamiltonsche Form --- Zustandsgrößen, Impulse, ein
+Erzeuger der Zeitentwicklung --- und ersetzt dann die klassischen Größen
+durch Operatoren. Für die allgemeine Relativitätstheorie wurde die
+Hamiltonsche Form von Arnowitt, Deser und Misner entwickelt
+\cite{ADM1962}: Die Raumzeit wird gedanklich in eine Abfolge
+räumlicher Schnitte zerlegt, und die Konfigurationsvariable ist die
+Geometrie (Metrik) eines solchen Schnitts.
+
+Dabei zeigt sich eine Besonderheit, die die Theorie von gewöhnlichen
+mechanischen Systemen grundsätzlich unterscheidet. Weil die Einteilung
+der Raumzeit in Schnitte frei wählbar ist --- sie ist Konvention, keine
+Physik ---, ist die Hamiltonfunktion der Theorie keine gewöhnliche
+Energiefunktion, sondern eine Summe von \emph{Zwangsbedingungen}
+(Constraints): Ausdrücken, die auf physikalisch zulässigen
+Konfigurationen verschwinden müssen. Anschaulich: Da keine Wahl der
+Schnitte ausgezeichnet ist, darf keine physikalische Aussage davon
+abhängen, und genau das erzwingen die Constraints.
+
+Nach dem Quantisierungsrezept von Dirac werden Zwangsbedingungen zu
+Operatorgleichungen an den Zustand: Physikalisch zulässig ist ein
+Zustand nur, wenn ihn der Constraint-Operator vernichtet. Für den
+Hamiltonschen Constraint der Gravitation führt das auf die von DeWitt
+aufgestellte und nach ihm und Wheeler benannte Gleichung
+\cite{DeWitt1967}\cite{Wheeler1968}
+\begin{equation}
+  \hat{H}\,\Psi = 0.
+  \label{eq:wdw}
+\end{equation}
+Hier ist $\Psi$ die \glqq Wellenfunktion des Universums\grqq{} --- ein
+Funktional der räumlichen Geometrie (und der Materiefelder) --- und
+$\hat{H}$ der Operator des Hamiltonschen Constraints. Das
+Bemerkenswerte an Gleichung \eqref{eq:wdw} ist, was in ihr fehlt: Es
+gibt keine Zeitableitung, kein $i\,\partial\Psi/\partial t$. Wo die
+gewöhnliche Quantenmechanik eine Schrödinger-Gleichung hat, die den
+Zustand durch eine äußere Zeit schiebt, steht hier eine
+Eigenwertgleichung zum Eigenwert null. Der Zustand des Universums ist,
+nimmt man die Gleichung wörtlich, statisch.
+
+Das ist kein Konstruktionsfehler, sondern die konsequente Übersetzung
+der Hintergrundunabhängigkeit: In einer Theorie, in der die Raumzeit
+selbst dynamisch ist, gibt es keine äußere Uhr, auf die sich eine
+Zeitableitung beziehen könnte. Die Zeit, die in der Schrödinger-Gleichung
+als Parameter auftritt, war --- so gesehen --- immer die Zeit einer
+Uhr \emph{außerhalb} des beschriebenen Systems. Für das Universum als
+Ganzes gibt es kein Außerhalb.
+
+% ---------------------------------------------------------------------
+\section{Das Problem der Zeit in drei Varianten}
+\label{sec:problem-der-zeit}
+
+Die Spannung zwischen der statischen Gleichung \eqref{eq:wdw} und der
+offensichtlich zeitlichen Welt ist als \emph{Problem der Zeit} bekannt.
+In der Literatur, systematisch aufgearbeitet vor allem von Isham
+\cite{Isham1993} und Kuchař \cite{Kuchar1992}, tritt
+es in mehreren Gestalten auf; drei davon sind für diese Arbeit
+relevant.
+
+\paragraph{Erstens: das eingefrorene Bild.}
+Die unmittelbarste Variante ist die eben beschriebene: Gleichung
+\eqref{eq:wdw} enthält keine Zeit, der Zustand ändert sich nicht.
+Jede beobachtete Veränderung --- ein zerfallendes Atom, ein
+expandierendes Universum, ein tickender Zeiger --- muss aus einem
+Formalismus rekonstruiert werden, in dem sich nichts ändert. Es ist
+diese Variante, die das Page--Wootters-Modell adressiert und die der
+Rechenteil dieser Arbeit in einem endlichdimensionalen Analogon
+untersucht.
+
+\paragraph{Zweitens: das Problem der Observablen.}
+In einer Theorie mit Zwangsbedingungen sind physikalische Observablen
+solche, die mit den Constraints verträglich sind. Observablen, die mit
+$\hat{H}$ vertauschen, sind aber unter der von $\hat{H}$ erzeugten
+Entwicklung konstant --- salopp: Alles, was man messen darf, ändert
+sich nicht. Veränderliche Größen müssten als \emph{relationale} Größen
+konstruiert werden, als Beziehungen zwischen Teilsystemen statt als
+Funktionen einer äußeren Zeit. Diese Beobachtung weist bereits in die
+Richtung, die Kapitel~\ref{kap:relational} ausführt.
+
+\paragraph{Drittens: das Hilbertraum-Problem.}
+Die Wahrscheinlichkeitsdeutung der Quantenmechanik hängt an einem
+Skalarprodukt. Für Lösungen von \eqref{eq:wdw} ist unklar, welches
+Skalarprodukt physikalisch ist, welche Größen also als
+Wahrscheinlichkeiten gelesen werden dürfen --- und über welchen Raum
+von Geometrien dabei zu integrieren wäre. Diese Variante bleibt in
+dieser Arbeit bewusst außen vor; im endlichdimensionalen Modell des
+Rechenteils existiert das Standardskalarprodukt, und gerade deshalb
+lässt sich dort die erste Variante isoliert untersuchen.
+
+% ---------------------------------------------------------------------
+\section{Ein ehrlicher Zwischenruf}
+\label{sec:wdw-zwischenruf}
+
+Bevor die Gleichung \eqref{eq:wdw} zum Ausgangspunkt von allem Weiteren
+gemacht wird, gehört ein Vorbehalt in den Text: Die
+Wheeler--DeWitt-Gleichung ist in ihrer vollen Form mathematisch nicht
+wohldefiniert. Der Constraint-Operator $\hat{H}$ enthält Produkte von
+Feldoperatoren am selben Raumpunkt, deren Bedeutung von einer
+gewählten Operatorordnung abhängt; eine ausgezeichnete Ordnung ist
+nicht bekannt. Der Konfigurationsraum --- der \glqq Superraum\grqq{}
+aller räumlichen Geometrien --- trägt kein kanonisches Maß, über das
+sich ein Skalarprodukt definieren ließe. Gleichung \eqref{eq:wdw} ist
+deshalb weniger eine fertige Theorie als ein Strukturvorschlag: So
+\emph{sähe} die Grundgleichung einer kanonisch quantisierten
+Gravitation aus.
+
+Für diese Arbeit hat der Vorbehalt eine klärende Konsequenz. Untersucht
+wird im Folgenden nicht die Wheeler--DeWitt-Gleichung selbst --- das
+wäre in einer Arbeit dieses Zuschnitts nicht möglich ---, sondern ihre
+\emph{Struktur}: ein Gesamtzustand, der von einem
+Hamilton-Operator vernichtet wird, und die Frage, wie aus einem solchen
+Zustand Zeit werden kann. Diese Struktur lässt sich in einem
+endlichdimensionalen Modell exakt realisieren, in dem alle genannten
+Wohldefiniertheitsprobleme nicht auftreten
+(Kapitel~\ref{kap:modell}). Ob und wie der Befund auf die volle Theorie
+übertragbar wäre, bleibt dabei offen und wird in Kapitel~\ref{kap:grenzen} als Grenze
+ausgewiesen. Zunächst aber braucht es den Vorschlag, der aus der
+statischen Gleichung überhaupt wieder Dynamik gewinnt --- ihn liefert
+das nächste Kapitel.

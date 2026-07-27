@@ -1,0 +1,392 @@
+% =====================================================================
+% Kapitel 8 — Aufbau des Modells
+% Rohentwurf. Alle Aussagen sind durch src/paw_zeit/ gedeckt:
+%   clock.py (Uhr, Basen, Fourier), constraint.py (H_ges, Kern,
+%   Verlaufszustand), conditioning.py (Konditionierung),
+%   operators.py (Tensorprodukt, Pauli-Matrizen).
+% Dieses Kapitel enthält bewusst keine numerischen Ergebnisse;
+% die stehen in Kapitel 9–11 und stammen dort aus ERGEBNISSE.md.
+% =====================================================================
+\chapter{Aufbau des Modells}
+\label{kap:modell}
+
+Dieses Kapitel definiert das Modell, mit dem alle Rechnungen der Kapitel
+\ref{kap:modell}--\ref{kap:resonanzen} durchgeführt werden. Es besteht aus zwei Zutaten: einer
+endlichdimensionalen, zyklischen Uhr und einem Zweiniveausystem (Qubit), die
+\emph{nicht} miteinander wechselwirken, sondern ausschließlich über eine
+gemeinsame Zwangsbedingung verknüpft sind. Das Modell ist das
+endlichdimensionale Spielzeug-Analogon der in Kapitel~\ref{kap:wdw} diskutierten
+Wheeler--DeWitt-Struktur und folgt der Konstruktion von Page und Wootters
+\cite{PageWootters1983}. Alle Definitionen dieses Kapitels sind
+eins zu eins im Python-Paket \texttt{paw\_zeit} umgesetzt
+(Anhang~\ref{anh:code}); wo eine Konvention gewählt werden muss, wird die Wahl
+begründet, denn an einer Stelle --- dem Vorzeichen der Fourier-Transformation
+--- hängt daran das Vorzeichen der emergenten Schrödinger-Gleichung.
+
+% ---------------------------------------------------------------------
+\section{Die zyklische Uhr}
+\label{sec:uhr}
+
+Die Uhr ist ein Quantensystem mit einem $d$-dimensionalen Hilbertraum
+$\mathcal{H}_{\mathrm{Uhr}}$, wobei $d \geq 2$ vorausgesetzt wird --- eine Uhr
+mit nur einer Zeigerstellung könnte keine zwei Zeitpunkte unterscheiden. Auf
+diesem Raum spielen zwei Orthonormalbasen die Hauptrolle.
+
+\paragraph{Energiebasis.}
+In der Energiebasis $\{\ket{n}\}_{n=0}^{d-1}$ ist der Hamiltonoperator der
+Uhr diagonal mit äquidistanten Eigenwerten,
+\begin{equation}
+  \HUhr = \omega \sum_{n=0}^{d-1} n \,\ket{n}\!\bra{n}
+        = \omega \,\mathrm{diag}(0, 1, \dots, d-1),
+  \label{eq:huhr}
+\end{equation}
+mit einer festen Energieskala $\omega > 0$. Die Gleichabständigkeit der
+Niveaus ist keine Bequemlichkeit, sondern der Kern der Konstruktion: Sie
+sorgt dafür, dass die Zeitentwicklung $e^{-i \HUhr t}$ periodisch ist mit
+Periode $T = 2\pi/\omega$ und dass sie --- wie gleich gezeigt wird --- die
+Zeigerstellungen der Uhr zyklisch ineinander überführt. Die Uhr
+\glqq tickt\grqq{} also im Kreis.
+
+\paragraph{Zeitbasis.}
+Die zweite Basis besteht aus den Zeigerstellungen oder
+\emph{Zeitzuständen} $\{\ket{t_k}\}_{k=0}^{d-1}$. Sie sind als diskrete
+Fourier-Transformierte der Energiebasis definiert:
+\begin{equation}
+  \ket{t_k} = \frac{1}{\sqrt{d}} \sum_{n=0}^{d-1}
+              e^{-2\pi i k n / d}\, \ket{n},
+  \qquad k = 0, \dots, d-1.
+  \label{eq:zeitbasis}
+\end{equation}
+Als unitäres Bild einer Orthonormalbasis bilden auch die Zeitzustände eine
+Orthonormalbasis, $\braket{t_k}{t_l} = \delta_{kl}$. Jeder Zeigerstellung
+$k$ ist der physikalische Zeitwert
+\begin{equation}
+  t_k = k \cdot \frac{T}{d} = k \cdot \frac{2\pi}{\omega d}
+  \label{eq:zeitraster}
+\end{equation}
+zugeordnet: $d$ gleichabständige Stützstellen über genau eine Periode.
+Physikalisch sind die Zeitzustände Zustände maximal \emph{unbestimmter}
+Energie --- alle Energieniveaus tragen mit gleichem Betrag $1/\sqrt{d}$ bei
+--- und maximal \emph{bestimmter} Zeigerstellung. Das ist das diskrete
+Gegenstück zur Energie-Zeit-Unschärfe, in exakter Analogie zum Paar aus
+Orts- und Impulsbasis, die ebenfalls über eine Fourier-Transformation
+verbunden sind.
+
+\paragraph{Warum das Minuszeichen im Exponenten?}
+In Gleichung~\eqref{eq:zeitbasis} steht $e^{-2\pi i k n/d}$, nicht
+$e^{+2\pi i k n/d}$. Beide Wahlen lieferten eine Orthonormalbasis; die
+Konvention ist aber nicht harmlos, denn sie legt die Laufrichtung der Uhr
+fest. Mit dem Minuszeichen gilt für den Elementarschritt
+$\Delta t = T/d = 2\pi/(\omega d)$:
+\begin{equation}
+  e^{-i \HUhr \Delta t} \ket{t_k}
+  = \frac{1}{\sqrt{d}} \sum_n e^{-i \omega n \Delta t}\,
+    e^{-2\pi i k n/d} \ket{n}
+  = \frac{1}{\sqrt{d}} \sum_n e^{-2\pi i (k+1) n/d} \ket{n}
+  = \ket{t_{k+1 \bmod d}},
+  \label{eq:tick}
+\end{equation}
+weil $\omega n \Delta t = 2\pi n/d$. Die Zeitentwicklung schiebt den Zeiger
+also um genau eine Stellung \emph{vorwärts}; nach $d$ Schritten ist die Uhr
+wieder am Ausgangspunkt. Mit dem Pluszeichen liefe die Uhr unter derselben
+Zeitentwicklung rückwärts, und in der später konditionierten Dynamik
+(Abschnitt~\ref{sec:konditionierung}) erschiene $e^{+i \HSys t}$ statt
+$e^{-i \HSys t}$ --- die emergente Schrödinger-Gleichung bekäme das falsche
+Vorzeichen. Die Minus-Konvention ist also genau die Wahl, unter der die
+Konditionierung die Standardform der Quantenmechanik reproduziert.
+
+\paragraph{Zeitoperator und Pauli-Argument.}
+Auf dem endlichen, zyklischen Raum lässt sich problemlos ein Zeitoperator
+definieren, der in der Zeitbasis diagonal ist:
+\begin{equation}
+  \hat{T} = \sum_{k=0}^{d-1} t_k \,\ket{t_k}\!\bra{t_k}.
+  \label{eq:zeitoperator}
+\end{equation}
+$\hat{T}$ ist hermitesch, seine Eigenwerte sind die Ablesewerte
+$t_k$, und zusammen mit $\HUhr$ bildet er das diskrete Analogon des
+kanonisch konjugierten Paares Zeit--Energie. Dem Pauli-Argument aus
+Kapitel~\ref{kap:zwei-theorien} entkommt die Konstruktion, weil dessen
+Voraussetzungen hier nicht erfüllt sind: Das Spektrum ist endlich, und
+Zeit ist nur modulo der Periode $T$ definiert. Dass genau dieser Ausweg
+den Pauli-Einwand im Page--Wootters-Kontext auflöst, haben León und
+Maccone systematisch dargelegt \cite{LeonMaccone2017}\pruefen. Der
+Preis dafür ist die Zyklizität --- die Uhr kann Zeitpunkte nur
+innerhalb einer Periode unterscheiden.
+
+% ---------------------------------------------------------------------
+\section{Gesamtsystem und Zwangsbedingung}
+\label{sec:zwangsbedingung}
+
+Das beobachtete System ist in allen Rechnungen dieser Arbeit ein Qubit mit
+Hilbertraum $\mathcal{H}_{\mathrm{Sys}} = \mathbb{C}^2$ und einem
+hermiteschen Hamiltonoperator $\HSys$; die konkreten Wahlen von $\HSys$
+werden in den Kapiteln \ref{kap:emergente-dynamik}--\ref{kap:resonanzen} jeweils angegeben. Uhr und System bilden
+zusammen das \glqq Universum\grqq{} des Modells mit dem Produktraum
+$\mathcal{H} = \mathcal{H}_{\mathrm{Uhr}} \otimes \mathcal{H}_{\mathrm{Sys}}$
+der Dimension $2d$. Der Gesamt-Hamiltonoperator ist die Summe der
+Teilenergien,
+\begin{equation}
+  \Hges = \HUhr \otimes \id + \id \otimes \HSys.
+  \label{eq:hges}
+\end{equation}
+Entscheidend ist, was in dieser Gleichung \emph{fehlt}: ein
+Wechselwirkungsterm. Uhr und System tauschen keine Energie aus; die gesamte
+Verknüpfung zwischen beiden entsteht erst durch die Zwangsbedingung. Diese
+Additivität ist zugleich die Voraussetzung dafür, dass die Konditionierung
+später eine saubere Schrödinger-Gleichung für das System liefert --- der
+Uhr-Term wirkt als Erzeugende der Zeittranslation, der System-Term als
+gewöhnlicher Hamiltonoperator. Was eine Wechselwirkung ändern würde, wird
+in Kapitel~\ref{kap:grenzen} als offene Grenze des Modells diskutiert.
+
+Physikalisch zulässig sind im Page--Wootters-Bild nur Zustände
+$\dket{\Psi} \in \mathcal{H}$, die die zeitlose Zwangsbedingung
+\begin{equation}
+  \Hges \dket{\Psi} = 0
+  \label{eq:constraint}
+\end{equation}
+erfüllen --- das endlichdimensionale Analogon der Wheeler--DeWitt-Gleichung
+aus Kapitel~\ref{kap:wdw}. Die Doppelklammer $\dket{\,\cdot\,}$ kennzeichnet Zustände
+des Gesamtraums, um sie von Zuständen der Teilsysteme zu unterscheiden. Die
+Menge der Lösungen von \eqref{eq:constraint} ist der Kern (Nullraum) von
+$\Hges$, also der Eigenraum zum Eigenwert null. Numerisch wird dieser Kern
+durch Diagonalisierung des hermiteschen Operators $\Hges$ bestimmt: Alle
+Eigenvektoren, deren Eigenwert betragsmäßig unterhalb einer
+Numerik-Toleranz liegt, spannen den Raum der physikalischen Zustände auf
+(Anhang~\ref{anh:code}).
+
+Im kommensurablen Fall (Abschnitt~\ref{sec:kommensurabilitaet}) mit einem
+Qubit ist dieser Kern \emph{zweidimensional}: Jede der beiden
+Systemenergien findet genau ein Uhr-Partnerniveau, und die beiden
+Produktzustände $\ket{n_j} \otimes \ket{E_j}$ aus
+Gl.~\eqref{eq:psi-energiebasis} spannen den Kern auf --- anschaulich ein
+unabhängiger Verlaufszustand je Energie-Eigenzustand des Systems, sodass
+sich zu jedem Anfangszustand $\ket{\psi_0}$ genau eine Linearkombination
+bilden lässt. Die numerische Kernbestimmung bestätigt das: Der Test
+\texttt{test\_kern\_ist\_\allowbreak nichtleer\_bei\_\allowbreak
+kommensurablem\_spektrum} in
+\texttt{tests/\allowbreak test\_constraint.py} prüft für eine Uhr mit
+$d = 4$ und ein
+kommensurables Qubit explizit, dass \texttt{constraint\_kernel} einen
+zweidimensionalen Kern liefert; das Abzählargument ist von $d$ unabhängig,
+solange beide Energien ein Partnerniveau besitzen. Diese Entartung ist
+mehr als eine Fußnote: In Kapitel~\ref{kap:verstimmung}, wo die Verstimmung den exakten Kern
+zerstört, tritt an seine Stelle ein zweidimensionaler
+\emph{Beinahe-Kern} (aufgespannt von den Eigenvektoren zu den beiden
+betragskleinsten Eigenwerten), aus dem erst die physikalisch richtige
+Linearkombination ausgewählt werden muss, bevor konditioniert werden
+kann.
+
+Ein Zustand im Kern ist im wörtlichen Sinn statisch --- wegen
+$\Hges \dket{\Psi} = 0$ gilt sogar strikt
+$e^{-i\Hges t} \dket{\Psi} = \dket{\Psi}$ für alle $t$: Der Zustand ist
+unter der Gesamtdynamik exakt invariant, es bleibt nicht einmal eine
+Phase übrig. Trotzdem kann er, wie Abschnitt~\ref{sec:konditionierung} zeigt,
+eine vollständige Dynamik des Systems \emph{enthalten}, nämlich in den
+Korrelationen zwischen Uhr- und Systemanteil.
+
+\paragraph{Der Verlaufszustand.}
+Die zentrale Lösung der Zwangsbedingung ist der \emph{Verlaufszustand}
+(englisch \emph{history state}). Er verschränkt jede Zeigerstellung der Uhr
+mit dem Systemzustand, der nach der gewöhnlichen Schrödinger-Entwicklung
+zur zugehörigen Zeit vorläge:
+\begin{equation}
+  \dket{\Psi} = \frac{1}{\sqrt{d}} \sum_{k=0}^{d-1}
+                \ket{t_k} \otimes e^{-i \HSys t_k} \ket{\psi_0},
+  \label{eq:historystate}
+\end{equation}
+mit einem normierten Anfangszustand $\ket{\psi_0}$ des Systems. Man kann
+sich $\dket{\Psi}$ als aufgewickelte Filmrolle vorstellen: Jedes
+Einzelbild --- der Systemzustand zur Uhrzeit $t_k$ --- ist mit seiner
+Zeitmarke verschränkt abgelegt, aber nichts an dem Gesamtzustand bewegt
+sich. Ob diese Filmrolle die Zwangsbedingung \eqref{eq:constraint}
+tatsächlich exakt erfüllt, ist nicht selbstverständlich und hängt an einer
+Bedingung an das Spektrum von $\HSys$, die der folgende Abschnitt
+herleitet.
+
+% ---------------------------------------------------------------------
+\section{Die Kommensurabilitätsbedingung}
+\label{sec:kommensurabilitaet}
+
+Sei $\{\ket{E_j}\}$ die Eigenbasis von $\HSys$ mit Eigenwerten $E_j$, und
+sei der Anfangszustand darin entwickelt, $\ket{\psi_0} = \sum_j c_j
+\ket{E_j}$. Setzt man die Definition der Zeitzustände
+\eqref{eq:zeitbasis} und das Zeitraster \eqref{eq:zeitraster} in den
+Verlaufszustand \eqref{eq:historystate} ein, so folgt
+\begin{equation}
+  \dket{\Psi}
+  = \frac{1}{d} \sum_{n=0}^{d-1} \sum_j c_j
+    \underbrace{\left[ \sum_{k=0}^{d-1}
+    e^{-2\pi i k \left( n + E_j/\omega \right)/d} \right]}_{\text{geometrische Summe}}
+    \ket{n} \otimes \ket{E_j},
+  \label{eq:psi-energiebasis-roh}
+\end{equation}
+wobei $e^{-i E_j t_k} = e^{-2\pi i k E_j/(\omega d)}$ benutzt wurde. Das
+Verhalten der geometrischen Summe hängt allein von der Kombination
+$x = n + E_j/\omega$ ab. Mit $r = e^{-2\pi i x/d}$ gilt die
+Fallunterscheidung
+\begin{equation}
+  \sum_{k=0}^{d-1} e^{-2\pi i k x/d} =
+  \begin{cases}
+    d, & x \text{ ganzzahlig und Vielfaches von } d,\\[2pt]
+    0, & x \text{ ganzzahlig, kein Vielfaches von } d,\\[2pt]
+    \dfrac{1 - e^{-2\pi i x}}{1 - e^{-2\pi i x/d}},
+       & x \text{ nicht ganzzahlig}.
+  \end{cases}
+  \label{eq:geom-summe}
+\end{equation}
+Im ersten Fall ist $r = 1$, und die Summe zählt schlicht ihre $d$ Terme.
+Im zweiten Fall ist $r \neq 1$, aber $r^d = e^{-2\pi i x} = 1$, sodass die
+geschlossene Form $(1 - r^d)/(1 - r)$ der geometrischen Reihe \emph{exakt}
+verschwindet --- nicht bloß näherungsweise. Im dritten Fall bleibt ein im
+Allgemeinen nicht verschwindender Rest stehen; dieser inkommensurable Fall
+ist Gegenstand von Kapitel~\ref{kap:verstimmung}. Ein besonders übersichtlicher Fall tritt
+ein, wenn jedes $-E_j/\omega$ selbst eine der Uhr-Quantenzahlen ist:
+\begin{equation}
+  -\frac{E_j}{\omega} \in \{0, 1, \dots, d-1\}
+  \quad \text{für alle } j.
+  \label{eq:kommensurabilitaet}
+\end{equation}
+Wir nennen das Spektrum von $\HSys$ dann \emph{kommensurabel} mit der Uhr.
+Unter dieser Bedingung ist $x = n + E_j/\omega = n - n_j$ mit
+$n_j \equiv -E_j/\omega \in \{0, \dots, d-1\}$ stets eine ganze Zahl mit
+$|x| \leq d-1 < d$. Ein Vielfaches von $d$ kann $x$ daher nur für $x = 0$
+sein, also für $n = n_j$: Dort greift der erste Fall von
+\eqref{eq:geom-summe} und liefert $d$. Für alle übrigen $n$ greift der
+zweite Fall, und die Summe verschwindet exakt. In
+\eqref{eq:psi-energiebasis-roh} überlebt somit für jedes $j$ genau der
+Term $n = n_j$, und der Verlaufszustand kollabiert auf die einfache Form
+\begin{equation}
+  \dket{\Psi} = \sum_j c_j \,\ket{n_j} \otimes \ket{E_j}.
+  \label{eq:psi-energiebasis}
+\end{equation}
+Jetzt ist die Zwangsbedingung durch bloßes Hinsehen erfüllt: $\Hges$ wirkt
+auf jeden Summanden mit dem Eigenwert
+$\omega n_j + E_j = \omega \left(-E_j/\omega\right) + E_j = 0$. Anschaulich
+besagt \eqref{eq:kommensurabilitaet}, dass jede Systemenergie ein
+exaktes Partner-Niveau der Uhr findet, mit dem sie sich zu null addiert ---
+jede Systemenergie fällt \glqq auf ein Uhr-Niveau\grqq. Da die Uhr nur die
+$d$ Niveaus $0, \omega, \dots, (d-1)\,\omega$ besitzt, müssen die
+Systemenergien dafür negativ (oder null) sein und betragsmäßig unterhalb
+von $d\,\omega$ liegen; in den Rechnungen der Kapitel \ref{kap:emergente-dynamik}--\ref{kap:resonanzen} wird $\HSys$
+deshalb jeweils um ein Vielfaches der Identität verschoben, was nur eine
+globale Phase erzeugt und alle Erwartungswerte unverändert lässt.
+
+Ist die Bedingung \eqref{eq:kommensurabilitaet} verletzt, so ist der
+Verlaufszustand \eqref{eq:historystate} weiterhin definiert, liegt aber
+nicht mehr exakt im Kern von $\Hges$ --- die endliche Uhr kann die
+inkommensurable Systemenergie nur näherungsweise auflösen. Wie schnell und
+in welcher Form die Konstruktion dann degradiert, ist genau die Frage der
+Robustheitsstudien in den Kapiteln \ref{kap:verstimmung} und \ref{kap:resonanzen}. Das Residuum
+$\lVert \Hges \dket{\Psi} \rVert$ dient dort als quantitatives Maß für die
+Verletzung der Zwangsbedingung.
+
+% ---------------------------------------------------------------------
+\section{Konditionierung: Definition und Rechenweg}
+\label{sec:konditionierung}
+
+Der Verlaufszustand ist statisch. Dynamik entsteht erst durch die Frage:
+\emph{Wie sieht das System aus, wenn die Uhr die Stellung $k$ anzeigt?}
+Formal wird diese Frage durch Projektion auf einen Zeitzustand der Uhr
+beantwortet. Der \emph{bedingte} (konditionierte) Systemzustand zur
+Uhrzeit $t_k$ ist
+\begin{equation}
+  \ket{\psi(t_k)} = \bigl( \bra{t_k} \otimes \id \bigr) \dket{\Psi}.
+  \label{eq:konditionierung}
+\end{equation}
+Das ist ein partielles Skalarprodukt: Der Uhranteil des Gesamtzustands wird
+mit $\bra{t_k}$ kontrahiert, der Systemanteil bleibt als Vektor in
+$\mathcal{H}_{\mathrm{Sys}}$ übrig.
+
+\paragraph{Rechenweg.}
+Für die numerische Umsetzung ist eine Matrixschreibweise bequem. Nach
+der in Abschnitt~\ref{sec:notation} festgelegten Kronecker-Konvention
+\eqref{eq:kronecker-konvention} --- Uhrindex langsam, Systemindex
+schnell --- lässt sich ein Gesamtzustand
+$\dket{\Psi} \in \mathbb{C}^{d \cdot d_{\mathrm{Sys}}}$ durch bloßes
+Umgruppieren seiner Komponenten (englisch \emph{reshape}) als Matrix
+$\Psi \in \mathbb{C}^{d \times d_{\mathrm{Sys}}}$ lesen, deren
+Zeilenindex der Uhr und deren Spaltenindex dem System gehört. Die
+Konditionierung \eqref{eq:konditionierung} ist dann ein
+Matrix-Vektor-Produkt:
+\begin{equation}
+  \ket{\psi(t_k)} = \sum_{m=0}^{d-1} \overline{\braket{m}{t_k}}\; \Psi_{m,:}
+  \qquad \text{(Zeile für Zeile, mit den konjugierten
+  Koeffizienten von $\ket{t_k}$)}.
+  \label{eq:rechenweg}
+\end{equation}
+Genau so ist die Funktion \texttt{condition\_on\_clock} im Paket
+implementiert (Anhang~\ref{anh:code}). Dass
+\eqref{eq:rechenweg} das partielle Skalarprodukt
+\eqref{eq:konditionierung} exakt wiedergibt und nichts nähert, ist in
+Anhang~\ref{anh:konditionierung} Schritt für Schritt hergeleitet.
+
+\paragraph{Konditionierung des Verlaufszustands.}
+Wendet man \eqref{eq:konditionierung} auf den Verlaufszustand
+\eqref{eq:historystate} an, so filtert die Orthonormalität der Zeitbasis,
+$\braket{t_k}{t_l} = \delta_{kl}$, aus der Summe genau den Term $l = k$
+heraus:
+\begin{equation}
+  \ket{\psi(t_k)}
+  = \frac{1}{\sqrt{d}}\, e^{-i \HSys t_k} \ket{\psi_0}.
+  \label{eq:emergente-dynamik}
+\end{equation}
+Bis auf die konstante Norm $1/\sqrt{d}$ ist das exakt die
+Schrödinger-Entwicklung des Systems zur Zeit $t_k$. Dasselbe Ergebnis
+erhält man im kommensurablen Fall direkt aus der Energiebasis-Darstellung
+\eqref{eq:psi-energiebasis}: Dort liefert die Konditionierung
+\begin{equation}
+  \ket{\psi(t_k)}
+  = \frac{1}{\sqrt{d}} \sum_j c_j\, e^{2\pi i k n_j / d} \ket{E_j}
+  = \frac{1}{\sqrt{d}} \sum_j c_j\, e^{-i E_j t_k} \ket{E_j},
+  \label{eq:emergenz-energiebasis}
+\end{equation}
+wobei im letzten Schritt $n_j = -E_j/\omega$ und
+$t_k = 2\pi k/(\omega d)$ eingesetzt wurden. Hier zeigt sich noch einmal
+die Rolle der Vorzeichenkonvention aus Abschnitt~\ref{sec:uhr}: Das
+$e^{+2\pi i k n_j/d}$ stammt aus dem \emph{konjugierten} Bra $\bra{t_k}$
+und wird durch $n_j = -E_j/\omega$ zum Schrödinger-Faktor
+$e^{-i E_j t_k}$. Mit der Plus-Konvention in \eqref{eq:zeitbasis} stünde
+hier $e^{+i E_j t_k}$ --- die zeitumgekehrte Dynamik.
+
+\paragraph{Normierung und Erwartungswerte.}
+Nicht die Norm des bedingten Zustands selbst, sondern ihr Betragsquadrat
+ist die Wahrscheinlichkeit, die Uhr überhaupt in Stellung $k$ anzutreffen.
+Für den Verlaufszustand ist sie konstant,
+\begin{equation}
+  p(t_k) = \bigl\lVert \ket{\psi(t_k)} \bigr\rVert^2 = \frac{1}{d},
+  \label{eq:uhrwahrscheinlichkeit}
+\end{equation}
+alle $d$ Zeigerstellungen sind also gleich wahrscheinlich. Dieser Befund
+wird in Kapitel~\ref{kap:negativbefunde} wieder aufgegriffen: Dort zeigt sich, dass die
+Gleichverteilung der $p(t_k)$ ein struktureller Negativbefund ist ---
+diese Größe kann im hier betrachteten Modell nichts messen. Für
+physikalische Aussagen über das System wird der bedingte Zustand daher
+nachnormiert, und Erwartungswerte einer hermiteschen Observablen $A$ werden
+als
+\begin{equation}
+  \langle A \rangle(t_k)
+  = \frac{\bra{\psi(t_k)} A \ket{\psi(t_k)}}{\braket{\psi(t_k)}{\psi(t_k)}}
+  \label{eq:erwartungswert}
+\end{equation}
+berechnet. Trägt man $\langle A \rangle(t_k)$ gegen das Zeitraster
+\eqref{eq:zeitraster} auf, erhält man den Verlauf einer Messgröße über die
+emergente Zeit --- obwohl der zugrunde liegende Gesamtzustand statisch ist.
+Zeit tritt in diesem Bild nirgends als äußerer Parameter auf; sie ist
+vollständig durch die Korrelation \glqq Uhr zeigt $k$ $\leftrightarrow$
+System ist in $\ket{\psi(t_k)}$\grqq{} ersetzt.
+
+% ---------------------------------------------------------------------
+\section{Numerische Umsetzung}
+\label{sec:modell-numerik}
+
+Das Paket \texttt{paw\_zeit} setzt die Abschnitte dieses Kapitels eins zu
+eins um: je ein Modul für die Uhr, für die Zwangsbedingung samt
+Kernbestimmung und Verlaufszustand sowie für die Konditionierung samt
+Erwartungswerten; elementare Bausteine (Pauli-Matrizen, Tensorprodukt,
+Hermitizitätsprüfungen) sind in einem eigenen Modul gesammelt. Alle
+Kernfunktionen sind durch automatisierte Tests abgedeckt; Codeverzeichnis
+und Reproduktionsanleitung stehen in Anhang~\ref{anh:code}. Die folgenden drei Kapitel
+setzen dieses Instrumentarium ein: Reproduktion der emergenten Dynamik im
+kommensurablen Fall (Kapitel~\ref{kap:emergente-dynamik}), systematische
+Verstimmung (Kapitel~\ref{kap:verstimmung}), Resonanzstruktur
+(Kapitel~\ref{kap:resonanzen}).

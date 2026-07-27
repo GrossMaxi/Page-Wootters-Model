@@ -1,0 +1,101 @@
+% =====================================================================
+% Anhang C — Codeverzeichnis und Reproduktionsanleitung
+% Rohentwurf. Beschreibt das Repository; Kommandos wörtlich aus
+% ERGEBNISSE.md. Keine neuen Zahlen.
+% =====================================================================
+\chapter{Codeverzeichnis und Reproduktionsanleitung}
+\label{anh:code}
+
+Alle Rechnungen dieser Arbeit sind mit einem eigens entwickelten,
+offenen Python-Paket erzeugt. Dieser Anhang verzeichnet die Bausteine
+und gibt die Kommandos an, mit denen sich jedes Ergebnis reproduzieren
+lässt.
+
+\section*{C.1 Das Paket \texttt{paw\_zeit}}
+
+Das Paket (Verzeichnis \texttt{src/paw\_zeit/}) besteht aus vier
+Modulen, die eins zu eins den Abschnitten von
+Kapitel~\ref{kap:modell} entsprechen.
+
+\texttt{operators.py} stellt die Bausteine: Pauli-Matrizen
+(\texttt{pauli}), Kronecker-Produkt (\texttt{tensor}) in der
+Konvention von Gl.~\eqref{eq:kronecker-konvention} sowie
+Prüffunktionen für Hermitizität und Unitarität
+(\texttt{is\_hermitian}, \texttt{is\_unitary}).
+
+\texttt{clock.py} realisiert die zyklische Uhr als Klasse
+\texttt{CyclicClock(d, omega)}: Energiebasis und Hamiltonoperator
+(\texttt{hamiltonian}, Gl.~\eqref{eq:huhr}), Zeitzustände
+(\texttt{time\_state}, Gl.~\eqref{eq:zeitbasis} mit
+Minus-Konvention), Zeitraster (\texttt{times},
+Gl.~\eqref{eq:zeitraster}), Fourier-Matrix und Zeitoperator.
+
+\texttt{constraint.py} baut den Gesamt-Hamiltonoperator
+(\texttt{total\_hamiltonian}, Gl.~\eqref{eq:hges}), bestimmt den Kern
+durch Diagonalisierung (\texttt{constraint\_kernel}, Toleranz
+$10^{-9}$ wie \texttt{is\_physical\_state}) und konstruiert den
+Verlaufszustand (\texttt{history\_state},
+Gl.~\eqref{eq:historystate}).
+
+\texttt{conditioning.py} führt die Konditionierung aus
+(\texttt{condition\_\allowbreak on\_clock},
+Gl.~\eqref{eq:anhB-reshape}) und
+berechnet konditionierte
+Erwartungswerte (\texttt{expectation\_\allowbreak over\_time}).
+
+Die Kernfunktionen sind durch automatisierte Tests abgedeckt
+(Verzeichnis \texttt{tests/}, Ausführung mit \texttt{pytest});
+darunter der in Abschnitt~\ref{sec:zwangsbedingung} zitierte Test der
+Kerndimension.
+
+\section*{C.2 Notebooks und Skripte}
+
+Die Ergebnisse der Kapitel \ref{kap:emergente-dynamik} bis
+\ref{kap:resonanzen} entstehen aus fünf Notebooks bzw. Skripten im
+Verzeichnis \texttt{notebooks/}:
+
+\texttt{01\_emergente\_zeit.ipynb} --- Lauf 1 aus
+Kapitel~\ref{kap:emergente-dynamik} (Rabi-Dynamik, $d = 16$), erzeugt
+Abbildung~\ref{fig:rabi}.
+\texttt{02\_vergleich.py} --- Lauf 2 (Präzession, $d = 24$), Residuum
+und Vergleich mit der analytischen Lösung, erzeugt
+Abbildung~\ref{fig:vergleich}.
+\texttt{03\_verstimmung.py} --- Verstimmungs-Scan und Resonanzstudie
+(Kapitel \ref{kap:verstimmung} und \ref{kap:resonanzen}), erzeugt die
+Abbildungen \ref{fig:verstimmung} und \ref{fig:resonanzen}; enthält
+zusätzlich den (C)-Scan \texttt{c\_scan\_partnerlos} aus
+Kapitel~\ref{kap:negativbefunde}.
+\texttt{04\_residuen.py} --- Nachtrag zu
+Kapitel~\ref{kap:emergente-dynamik}: absolute und relative Residuen
+beider Läufe samt Spektralnormen.
+\texttt{05\_resonanz\_checks.py} --- Clustering-Diagnose und
+Falsifikationsprüfung zu Kapitel~\ref{kap:resonanzen}.
+
+Die wörtlichen numerischen Ausgaben aller Läufe sind in der Datei
+\texttt{ERGEBNISSE.\allowbreak md} des Repositoriums dokumentiert; sie ist
+die
+einzige Quelle der im Text berichteten Zahlen.
+
+\section*{C.3 Reproduktion}
+
+Im Wurzelverzeichnis des Repositoriums:
+
+\begin{quote}
+\ttfamily\small
+\noindent
+python notebooks/02\_vergleich.py \\
+python notebooks/03\_verstimmung.py \\
+python notebooks/04\_residuen.py \\
+python notebooks/05\_resonanz\_checks.py \\
+jupyter nbconvert -{}-to notebook -{}-execute \\
+\hspace*{2em}notebooks/01\_emergente\_zeit.ipynb \\
+pytest
+\end{quote}
+
+Benötigt werden Python mit NumPy und Matplotlib (Grafikausgabe mit
+\texttt{MPLBACKEND=Agg} für Läufe ohne Bildschirm). Zu beachten ist
+die methodische Bemerkung in Abschnitt~\ref{sec:residuum}: Größen am
+Rundungsboden reproduzieren sich nur in ihrer Größenordnung; die
+letzten Stellen hängen von Python-, NumPy- und BLAS-Version ab. Die
+Umgebungen der dokumentierten Läufe sind in \texttt{ERGEBNISSE.md}
+vermerkt.

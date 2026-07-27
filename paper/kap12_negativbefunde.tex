@@ -1,0 +1,198 @@
+% =====================================================================
+% Kapitel 12 — Negativbefunde
+% Überarbeitet 2026-07-25: Gültigkeitsgrenze korrigiert auf
+% m(1+delta) < d (physikalisch: |E_1| < d*omega, Systemenergie im
+% Energiebereich der Uhr) — numerisch bestätigt via c_scan_partnerlos
+% (ERGEBNISSE.md-Nachtrag, Sandbox-Werte VORLÄUFIG). Drei Grenzen
+% (Kap. 8 / Kap. 11 / Flachheit) explizit unterschieden. Grenzpunkt
+% 5/3 wie das Gitterartefakt (11.4) behandelt und ausgenommen.
+% Die Zeitfenster-Deutung in 12.2 ist als HYPOTHESE markiert (Kap. 14).
+% =====================================================================
+\chapter{Negativbefunde}
+\label{kap:negativbefunde}
+
+Zwei Ergebnisse des Verstimmungs-Scans sind dadurch auffällig, dass
+\emph{nichts} passiert. Solche Negativbefunde gehören in eine
+Reproduktionsarbeit hinein --- nicht als Fußnoten, sondern als eigene
+Aussagen, denn beide haben einen Grund, und einer davon ist strukturell.
+
+% ---------------------------------------------------------------------
+\section{Die Uhr bleibt gleichverteilt: eine Blindheit mit
+Gültigkeitsgrenze}
+\label{sec:gleichverteilung}
+
+Die Messgröße (C) des Scans --- die Standardabweichung der
+Uhr"=Ablesewahrscheinlichkeiten $p(t_k)$ des Beinahe-Kernzustands ---
+zeigt über den gesamten Fitbereich kein Signal: Sie verharrt bei etwa
+$10^{-17}$ am numerischen Rauschboden, während die Infidelität (B) bei
+denselben Verstimmungen bereits messbar zerfällt
+(Kapitel~\ref{kap:verstimmung}). Das ist kein numerischer Zufall,
+sondern eine strukturelle Eigenschaft des Modells, die sich in zwei
+Zeilen zeigen lässt.
+
+Bei diagonalem $\HSys$ ist $\Hges$ in der Produktbasis
+$\ket{n} \otimes \ket{E_j}$ diagonal; der Beinahe-Kern wird daher von
+Produktzuständen $\ket{n_a} \otimes \ket{E_a}$ \emph{aufgespannt}.
+(Bei entarteten Eigenwerten darf die numerische Diagonalisierung
+beliebige Kombinationen innerhalb des Eigenraums liefern; für das
+Argument genügt das Aufspannen, denn die folgende Gleichung gilt für
+jede Linearkombination.) Die Flachheit hängt dann an einer einzigen
+Bedingung, und zwar für beliebig viele Systemniveaus: \emph{Die
+aufspannenden Produktzustände tragen paarweise verschiedene
+Systemniveaus.} Denn für jede Kombination
+$\dket{\Psi} = \sum_a c_a\, \ket{n_a} \otimes \ket{E_a}$ mit paarweise
+verschiedenen $\ket{E_a}$ fallen wegen
+$\braket{E_a}{E_b} = \delta_{ab}$ alle Kreuzterme weg:
+\begin{equation}
+  p(t_k) = \bigl\lVert (\bra{t_k} \otimes \id)\dket{\Psi} \bigr\rVert^2
+  = \sum_a |c_a|^2\,|\braket{t_k}{n_a}|^2
+  = \frac{\sum_a |c_a|^2}{d} = \frac{1}{d},
+  \label{eq:flache-verteilung}
+\end{equation}
+denn nach Gl.~\eqref{eq:zeitbasis} gilt $|\braket{t_k}{n}|^2 = 1/d$
+für \emph{jedes} Paar $(k, n)$ --- die Fourier-Koeffizienten haben
+flachen Betrag. Die Gleichverteilung ist dann exakt und
+$\delta$-unabhängig; die $10^{-17}$ des Scans bestätigen kein
+physikalisches Verschwinden, sondern messen den Rundungsfehler einer
+Größe, die identisch null ist.
+
+\paragraph{Die Gültigkeitsgrenze im Zweiniveaufall.}
+Im hier gerechneten Zweiniveausystem nimmt die allgemeine Bedingung
+eine konkrete Gestalt an. Die Eigenwerte von $\Hges$ zerfallen in die
+$E_0$-Familie $\omega n$ --- ihr kleinster Betrag ist \emph{immer}
+exakt null ($n = 0$, der exakte Kernvektor) --- und die $E_1$-Familie
+$\omega(n - m(1+\delta))$. Verletzt ist die Bedingung genau dann, wenn
+\emph{beide} betragskleinsten Eigenwerte aus der $E_0$-Familie stammen;
+das passiert genau im partnerlosen Bereich. Physikalisch formuliert:
+Die Flachheit gilt, solange die Systemenergie noch im Energiebereich
+der Uhr liegt,
+\begin{equation}
+  |E_1| = \omega\, m(1+\delta) < d\,\omega.
+  \label{eq:flachheitsgrenze}
+\end{equation}
+Solange \eqref{eq:flachheitsgrenze} gilt, liegt ein Uhr-Niveau in
+Reichweite unterhalb von $\omega$ (nämlich das nächstgelegene $n$),
+die $E_1$-Familie stellt den zweitkleinsten Eigenwertbetrag, und die
+beiden Beinahe-Kern-Vektoren tragen verschiedene Systemniveaus ---
+Gl.~\eqref{eq:flache-verteilung} greift. Ganzzahligkeit von
+$m(1+\delta)$ ist dafür nicht nötig; an den Resonanzpunkten gilt das
+Argument erst recht, denn dort ist der Kern exakt zweidimensional und
+wird weiterhin von zwei Produktzuständen mit verschiedenen Niveaus
+aufgespannt --- der Kontrollwert bei $\delta = 0$
+(Abschnitt~\ref{sec:verstimmung-sanity}) ist genau dieser Fall. Erst
+oberhalb der Grenze, $m(1+\delta) > d$, rückt der zweitkleinste
+Eigenwert auf $\omega$ und stammt aus der $E_0$-Familie: Beide
+Vektoren tragen dasselbe Systemniveau, der Kreuzterm überlebt, und
+$p(t_k)$ ist nicht mehr flach. Die Grenze
+\eqref{eq:flachheitsgrenze} ist also keine eigenständige Aussage,
+sondern die Ausprägung der allgemeinen Bedingung im Zweiniveaufall.
+
+Damit stehen drei Bedingungen nebeneinander, die sich leicht
+verwechseln lassen, weil sie alle die Systemenergie mit dem
+Uhrspektrum vergleichen --- aber drei verschiedene Aussagen machen
+(Tabelle~\ref{tab:drei-grenzen}). Die Kommensurabilitätsbedingung
+verlangt als einzige \emph{Ganzzahligkeit}; die Flachheitsgrenze liegt
+genau ein Uhrquant oberhalb ihrer Betragsschranke.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Drei Bedingungen, die nicht verwechselt werden dürfen.}
+  \label{tab:drei-grenzen}
+  \begin{tabular}{@{}p{3.0cm}p{3.5cm}p{4.6cm}l@{}}
+    \toprule
+    Bedingung & Gilt, wenn & Regelt & Kapitel \\
+    \midrule
+    Kommensurabilität &
+    $|E_j| \leq (d-1)\,\omega$ \emph{und} $E_j/\omega$ ganzzahlig &
+    ob der Verlaufszustand exakt im Kern liegt &
+    \ref{kap:modell} \\[4pt]
+
+    Resonanzpartner &
+    $k = m(1+\delta) \leq d-1$, $k$ ganzzahlig &
+    ob an $\delta = k/m - 1$ ein Infidelitäts-Dip auftritt &
+    \ref{kap:resonanzen} \\[4pt]
+
+    Flachheit von (C) &
+    $|E_1| < d\,\omega$ (keine Ganzzahligkeit nötig) &
+    ob die Uhr"=Ablesewahrschein\-lichkeiten exakt gleichverteilt sind &
+    \ref{kap:negativbefunde} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Numerischer Test der Grenze.}
+% Zahlen aus ERGEBNISSE.md, Nachtrag c_scan_partnerlos (Sandbox-Lauf,
+% VORLÄUFIG — Wiederholung auf dem Zielrechner steht aus).
+Die Grenze \eqref{eq:flachheitsgrenze} ist eine prüfbare Vorhersage:
+Für $m = 3$, $d = 8$ liegt sie bei $\delta = d/m - 1 = 5/3$. Ein
+eigener Scan von (C) über $\delta \in [0, 2]$ (Funktion
+\texttt{c\_scan\_partnerlos} in Notebook 03, Anhang~\ref{anh:code}) bestätigt sie:
+Unterhalb der Grenze bleibt (C) am Rauschboden von etwa $10^{-18}$ ---
+ausdrücklich auch zwischen $\delta = 4/3$ und $5/3$, wo zwar kein
+ganzzahliger Resonanzpartner mehr existiert, wohl aber ein Uhr-Niveau
+in Reichweite; das trennt die Flachheitsgrenze numerisch von der
+Kapitel-11-Grenze. Oberhalb tritt (C) im gesamten Bereich
+$\delta \in (5/3, 2]$ aus dem Rauschboden, mit Werten von rund
+$10^{-1}$ --- etwa siebzehn Größenordnungen über dem Boden. Der
+konkrete Wert dort ist allerdings konventionsabhängig: Im partnerlosen
+Bereich ist die Auswahl der Linearkombination im Beinahe-Kern nicht
+mehr durch die Fidelität festgelegt, robust ist allein das
+Nichtverschwinden. Der Grenzpunkt $\delta = 5/3$ selbst ist von der
+Aussage ausgenommen: Dort sind die Eigenwerte $-\omega$
+($E_1$-Familie) und $+\omega$ ($E_0$-Familie) betragsgleich, und
+welcher Vektor in den Beinahe-Kern gelangt, entscheidet die
+Sortierreihenfolge auf der Ebene der letzten Binärstelle --- dieselbe
+Fragilitätsklasse wie das Gitterartefakt in
+Abschnitt~\ref{sec:gitterartefakt}, und wie dort ist der nominelle
+Wert an diesem Punkt keine belastbare Aussage. Der in
+Kapitel~\ref{kap:verstimmung} berichtete Scan ist von alldem
+unberührt: Mit $m = 1$ und $\delta \leq 1$ ist dort
+$m(1+\delta) \leq 2 < 8$, die Bedingung
+\eqref{eq:flachheitsgrenze} gilt durchgehend.
+
+\paragraph{Was der Befund besagt --- und was nicht.}
+Die Blindheit von (C) ist demnach kein absolutes Merkmal der Größe,
+sondern an die Bedingung \eqref{eq:flachheitsgrenze} geknüpft. Daraus
+folgt aber nicht, dass (C) jenseits der Grenze \glqq doch
+informativ\grqq{} wäre: Für $m(1+\delta) > d$ existiert kein
+Beinahe-Kern mehr, der eine Schrödinger-Geschichte trägt --- die
+Infidelität liegt dort auf ihrem $O(1)$-Untergrund
+(Abbildung~\ref{fig:resonanzen}, unterstes Panel), die Konstruktion
+ist bereits zusammengebrochen. (C) wird also genau dort messbar, wo
+nichts mehr zu messen ist. Die Bedingung
+\eqref{eq:flachheitsgrenze} deckt den gesamten Bereich ab, in dem das
+Modell sinnvoll arbeitet: Innerhalb dieses Bereichs kann (C) den
+Zusammenbruch der emergenten Zeit prinzipiell nicht anzeigen. Der
+Negativbefund bleibt damit ein Negativbefund --- er ist nur präzise
+statt pauschal. Ob die allgemeine Bedingung --- paarweise verschiedene
+Systemniveaus im Beinahe-Kern --- auch \emph{innerhalb} des
+Arbeitsbereichs eines Modells verletzt werden kann, ist eine offene
+Frage für Kapitel~\ref{kap:ausblick}.
+
+% ---------------------------------------------------------------------
+\section{Die Infidelität ist unabhängig von der Uhrgröße}
+\label{sec:d-unabhaengigkeit}
+
+Der zweite Negativbefund steckt im rechten Panel von
+Abbildung~\ref{fig:verstimmung}: Die maximale Infidelität wurde für
+$d = 4, 8, 16, 32$ berechnet, und die vier Kurven liegen über den
+gesamten Scanbereich deckungsgleich aufeinander. Eine größere Uhr ---
+mehr Zeigerstellungen, feinere Zeitauflösung --- verbessert die
+Robustheit gegen Verstimmung nicht im Geringsten.
+
+Auf den ersten Blick überrascht das: Man könnte erwarten, dass eine
+feinere Uhr die inkommensurable Energie besser \glqq auflöst\grqq. Eine
+naheliegende Deutung, warum sie es nicht tut, ist die folgende: Die Uhr
+dieses Modells deckt konstruktionsbedingt stets genau \emph{eine}
+Periode $T = 2\pi/\omega$ ab --- Gl.~\eqref{eq:zeitraster} verteilt die
+$d$ Zeigerstellungen immer über dasselbe Zeitfenster, und ein größeres
+$d$ verfeinert nur das Raster in diesem Fenster, statt es zu
+verlängern. Wenn der Fehler der konditionierten Dynamik von der über
+das Zeitfenster akkumulierten Phasenverstimmung bestimmt wird, dann
+hängt er am Fenster, nicht am Raster --- und wäre damit
+$d$-unabhängig, wie beobachtet. Diese \emph{Zeitfenster-Hypothese}
+erklärt den Befund zwanglos, ist hier aber nicht unabhängig getestet
+worden: Dazu müsste man das Zeitfenster variieren, ohne zugleich
+anderes zu ändern. Sie bleibt deshalb als offener Punkt für Kapitel~\ref{kap:ausblick}
+notiert; der Befund selbst --- Deckungsgleichheit über drei
+Verdopplungen von $d$ --- steht davon unabhängig fest.

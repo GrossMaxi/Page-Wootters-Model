@@ -1,0 +1,201 @@
+% =====================================================================
+% Kapitel 10 — Robustheit gegen Verstimmung
+% Rohentwurf. Alle Zahlen wörtlich aus ERGEBNISSE.md (Notebook 03, Teil 1).
+% Abbildung: figures/03_verstimmung.png (= "Abbildung 2" der Gliederung).
+% Vorgabe (Review-Beschluss): Der lineare Exponent des Residuums ist DER Befund;
+% der quadratische Exponent der Infidelität folgt weitgehend aus dem
+% Fidelitätsmaximum bei delta = 0. In dieser Reihenfolge und Gewichtung.
+% =====================================================================
+\chapter{Robustheit gegen Verstimmung}
+\label{kap:verstimmung}
+
+Die exakte Erfüllung der Zwangsbedingung in Kapitel~\ref{kap:emergente-dynamik}
+beruhte auf der Kommensurabilitätsbedingung \eqref{eq:kommensurabilitaet}
+--- einer scharfen Bedingung an das Spektrum, die wie Feinabstimmung
+aussieht. Wäre die emergente Zeit ein Artefakt exakt passender Energien,
+müsste die Konstruktion bei der kleinsten Abweichung unkontrolliert
+zusammenbrechen. Dieses Kapitel prüft das, indem es die
+Kommensurabilität gezielt und kontrolliert verletzt.
+
+% ---------------------------------------------------------------------
+\section{Parametrisierung der Verstimmung}
+\label{sec:verstimmung-setup}
+
+Das System ist ein Qubit, dessen Hamiltonoperator in Diagonalform
+angesetzt wird, mit den Eigenwerten
+\begin{equation}
+  E_0 = 0, \qquad E_1(\delta) = -\omega\, m\,(1+\delta),
+  \label{eq:verstimmungs-parametrisierung}
+\end{equation}
+also $\HSys(\delta) = \mathrm{diag}\bigl(0,\, -\omega m (1+\delta)\bigr)$.
+Der dimensionslose Parameter $\delta$ misst die relative Abweichung des
+unteren Niveaus von seinem kommensurablen Sollwert $-\omega m$: Bei
+$\delta = 0$ liegen beide Energien auf Uhr-Niveaus (der Fall der
+Kapitel \ref{kap:modell} und \ref{kap:emergente-dynamik}), jedes $\delta \neq 0$ schiebt $E_1$ zwischen die
+Uhr-Niveaus. In diesem Kapitel ist durchgehend $m = 1$, die Uhr hat
+$d = 8$ Zeigerstellungen bei $\omega = 1{,}0$; der Anfangszustand ist
+$\ket{\psi_0} = (\ket{0} + \ket{1})/\sqrt{2}$, damit beide Niveaus
+gleich besetzt sind und überhaupt Dynamik entsteht. Der Scan überstreicht
+$\delta \in [10^{-4}, 10^{0}]$ mit $60$ logarithmisch verteilten
+Punkten, ergänzt um den Referenzpunkt $\delta = 0$.
+
+% ---------------------------------------------------------------------
+\section{Messgrößen}
+\label{sec:verstimmung-messgroessen}
+
+Für jedes $\delta$ werden drei Größen berechnet, die unterschiedliche
+Aspekte des möglichen Zusammenbruchs messen.
+
+\paragraph{(A) Residuum der Zwangsbedingung.}
+Der Verlaufszustand \eqref{eq:historystate} wird mit
+$\HSys(\delta)$ von Hand als verschränkte \glqq Filmrolle\grqq{}
+aufgebaut. Bei $\delta = 0$ löst er die Zwangsbedingung exakt
+(Abschnitt~\ref{sec:kommensurabilitaet}); für $\delta \neq 0$ misst
+das Residuum $\lVert \Hges \dket{\Psi} \rVert$, wie stark dieser
+Zustand die Zwangsbedingung verletzt --- also wie weit die
+\glqq beste verfügbare Filmrolle\grqq{} davon entfernt ist, ein
+physikalischer Zustand der zeitlosen Theorie zu sein.
+
+\paragraph{(B) Maximale Infidelität der konditionierten Dynamik.}
+Die zweite Größe fragt umgekehrt: Wie gut ist die Dynamik, die man aus
+einem \emph{tatsächlich physikalischen} Zustand gewinnt? Hier wird nicht
+der handgebaute Zustand konditioniert, sondern ein Zustand aus dem in
+Abschnitt~\ref{sec:zwangsbedingung} angekündigten
+\emph{Beinahe-Kern}: $\Hges$ wird diagonalisiert, die Eigenvektoren zu
+den beiden betragskleinsten Eigenwerten bilden die Spalten einer Basis
+$V$. Aus diesem zweidimensionalen Unterraum wird diejenige
+Linearkombination $\dket{\Psi} = V c$ gewählt, deren auf die
+Zeigerstellung $t_0$ konditionierter Zustand die maximale Fidelität mit
+$\ket{\psi_0}$ hat; das Maximum wird durch die Kleinste-Quadrate-Lösung
+von $M c = \ket{\psi_0}$ erreicht, wobei die Spalten von $M$ die auf
+$t_0$ konditionierten Bilder der beiden Basisvektoren sind. Erst
+\emph{diese} Kombination wird auf alle Zeigerstellungen konditioniert
+und mit der exakten Schrödinger-Entwicklung verglichen; berichtet wird
+die maximale Infidelität
+$\max_k \bigl(1 - |\braket{\psi_{\mathrm{exakt}}(t_k)}{\psi_{\mathrm{kond}}(t_k)}|^2\bigr)$.
+Dass hier die Fidelität verglichen wird und nicht etwa die Differenz
+konditionierter Erwartungswerte, hat einen Grund: Die konditionierten
+Zustände sind nur bis auf eine globale Phase bestimmt, und die
+Fidelität ist gegen diese Phase invariant --- sie vergleicht genau den
+physikalisch bestimmten Anteil der Zustände.
+
+\paragraph{(C) Gleichverteilung der Uhr"=Ablesewahrscheinlichkeiten.}
+Als dritte Größe wird die Standardabweichung der
+Wahrscheinlichkeiten $p(t_k)$ ausgewertet, die Uhr in Stellung $k$
+anzutreffen --- ebenfalls für den Kernzustand, denn der handgebaute
+Verlaufszustand hat wegen der Unitarität der Zeitentwicklung
+\emph{immer} exakt flache $p(t_k)$ und wäre als Indikator untauglich.
+Diese Größe spielt in diesem Kapitel eine Nebenrolle; ihr Verhalten ist
+Gegenstand des Negativbefunds in Kapitel~\ref{kap:negativbefunde}.
+
+% ---------------------------------------------------------------------
+\section{Kontrolle am kommensurablen Punkt}
+\label{sec:verstimmung-sanity}
+
+Bevor der Scan etwas aussagen kann, muss der Referenzpunkt stimmen. Bei
+$\delta = 0$ liegen die drei Größen bei etwa $3 \times 10^{-15}$ (A),
+etwa $4 \times 10^{-16}$ (B) --- das entspricht dem Doppelten des
+Maschinenepsilons --- und etwa $7 \times 10^{-18}$ (C); eine Assertion
+im Skript prüft, dass alle drei unterhalb von $10^{-12}$ liegen. Die
+Werte werden hier bewusst nur größenordnungsmäßig angegeben
+(vgl. die methodische Bemerkung in Abschnitt~\ref{sec:residuum}). Alle
+drei Fehlermaße verschwinden am kommensurablen Punkt im
+Rundungsrauschen --- der Scan startet von einer sauberen Referenz.
+
+% ---------------------------------------------------------------------
+\section{Ergebnis: linear im Residuum, quadratisch in der Infidelität}
+\label{sec:verstimmung-ergebnis}
+
+Abbildung~\ref{fig:verstimmung} zeigt den Verlauf aller drei Größen über
+vier Dekaden der Verstimmung. Für kleine $\delta$ werden die Exponenten
+eines Potenzgesetzes $y \sim \delta^{\,p}$ gefittet (Fitbereich
+$\delta \leq 10^{-2}$, nur Werte oberhalb von $10^{-13}$). Die untere
+Schranke schließt Punkte am numerischen Rauschboden aus dem Fit aus:
+Deren Lage wird nicht mehr von $\delta$, sondern vom Rundungsfehler
+bestimmt, und sie würden die gefittete Steigung systematisch
+verfälschen.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{03_verstimmung.png}
+  \caption{Robustheit gegen Verstimmung. Links: Residuum (A), maximale
+    Infidelität (B) und Standardabweichung der Uhr"=Ablesewahrscheinlichkeiten
+    (C) gegen die Verstimmung $\delta$ bei $d = 8$ (doppelt-logarithmisch).
+    (A) wächst linear, (B) quadratisch; (C) bleibt am numerischen
+    Rauschboden. Der scharfe Einbruch beider Fehlermaße nahe $\delta = 1$
+    ist die erste Resonanz der Vorhersage $\delta = k/m - 1$ und wird in
+    Kapitel~\ref{kap:resonanzen} systematisch untersucht. Rechts:
+    maximale Infidelität für
+    $d = 4, 8, 16, 32$; die Deckungsgleichheit der Kurven wird in
+    Kapitel~\ref{kap:negativbefunde} diskutiert.}
+  \label{fig:verstimmung}
+\end{figure}
+
+\paragraph{Der Befund: lineares Wachstum des Residuums.}
+Der Fit für das Residuum (A) ergibt
+\begin{equation}
+  p_{\mathrm{(A)}} = 0{,}999,
+  \label{eq:exponent-residuum}
+\end{equation}
+verträglich mit exakt linearem Verhalten. Das ist das eigentliche
+Ergebnis dieses Kapitels: Die Verletzung der Zwangsbedingung wächst in
+erster Ordnung der Störung, mit Exponent eins --- nicht mit einer
+niedrigeren Potenz, nicht sprunghaft, nicht mit einem Schwellenwert.
+Eine infinitesimale Inkommensurabilität erzeugt eine dazu
+proportionale, infinitesimale Verletzung. Die Kommensurabilität ist
+damit keine Feinabstimmungsbedingung im kritischen Sinn: Nichts an der
+Konstruktion \glqq kippt\grqq{} beim Verlassen des exakten Punkts.
+
+\paragraph{Die Folge: quadratischer Zerfall der Fidelität.}
+Der Fit für die Infidelität (B) ergibt $p_{\mathrm{(B)}} = 2{,}000$.
+Dieser zweite Exponent ist jedoch kein unabhängiges Ergebnis, und er
+sollte nicht als solches gelesen werden. Bei $\delta = 0$ erreicht die
+Fidelität ihren Maximalwert eins (Kapitel~\ref{kap:emergente-dynamik});
+eine glatte Funktion ist an einem Maximum in erster Ordnung flach, also
+beginnt ihre Abweichung generisch quadratisch. Ein quadratischer
+Infidelitätszerfall wäre demnach für nahezu jede glatte Störung zu
+erwarten gewesen --- der Fit bestätigt diese Erwartung, mehr nicht. Der
+Informationsgehalt der beiden Exponenten ist deshalb ungleich verteilt:
+$p_{\mathrm{(A)}} \approx 1$ ist der Befund, $p_{\mathrm{(B)}} \approx 2$
+folgt weitgehend aus der Existenz des Maximums.
+
+\paragraph{Nebenbefund.}
+Die dritte Größe (C) zeigt über den gesamten Fitbereich kein Signal: Sie
+verharrt bei etwa $10^{-17}$ am numerischen Rauschboden, obwohl die
+Fidelität (B) bei denselben $\delta$-Werten bereits messbar zerfällt.
+Die Uhr"=Ablesewahrscheinlichkeiten bleiben unter dieser
+Diagonal-Verstimmung also exakt gleichverteilt. Warum das kein Zufall,
+sondern ein struktureller Befund ist, wird in Kapitel~\ref{kap:negativbefunde} gezeigt.
+
+% ---------------------------------------------------------------------
+\section{Einordnung}
+\label{sec:verstimmung-einordnung}
+
+Die beiden Exponenten sollten nicht als bloßes Nebeneinander zweier
+Zahlen gelesen werden, denn sie werden an \emph{verschiedenen} Zuständen
+gemessen und beschreiben zwei komplementäre Richtungen desselben
+Versagens. Größe (A) prüft die Schrödinger-Filmrolle --- den handgebauten
+Verlaufszustand --- und findet: Mit wachsender Verstimmung hört sie
+\emph{linear} auf, physikalisch zu sein, also die Zwangsbedingung zu
+erfüllen. Größe (B) prüft umgekehrt den physikalischen Zustand --- die
+beste Kombination aus dem Beinahe-Kern --- und findet: Er hört
+\emph{quadratisch} auf, eine Schrödinger-Filmrolle zu sein. Die
+Verstimmung treibt also beide Beschreibungen auseinander, und die beiden
+Exponenten beziffern denselben Abstand von zwei Seiten. Erst diese
+Zusammenschau macht aus zwei Fit-Ergebnissen ein Argument.
+
+Zur Reichweite der Aussage: Der Potenzgesetz-Charakter ist durch den Fit
+über die zwei Dekaden $10^{-4} \leq \delta \leq 10^{-2}$ belegt.
+Oberhalb davon dominiert zunehmend die Annäherung an die Resonanz bei
+$\delta = 1$ --- dort wird die verstimmte Energie erneut mit einem
+Uhr-Niveau kommensurabel, und es gilt gerade \emph{kein} Potenzgesetz
+mehr. Im gesamten untersuchten Bereich zeigt sich jedoch kein
+Schwellenverhalten: kein Sprung, kein kritischer Wert, unterhalb dessen
+die Konstruktion anders reagierte. Das legt nahe, dass die emergente
+Zeit des Page--Wootters-Modells unter Inkommensurabilität \emph{sanft}
+degradiert: Der Mechanismus verlangt keine exakt abgestimmten Energien,
+um näherungsweise zu funktionieren --- er verlangt sie nur für exakte
+Gültigkeit, und der Fehler bei kleiner Abweichung ist kontrolliert und
+klein. Die Resonanzstruktur, die sich am oberen Rand des Scans bereits
+andeutet, ist systematisch vorhersagbar und wird im nächsten Kapitel
+geprüft.

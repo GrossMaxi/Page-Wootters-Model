@@ -1,0 +1,75 @@
+% =====================================================================
+% Anhang A — Herleitungen zum Qubit
+% Rohentwurf. Ersetzt die Lehrbuch-Zitation in Abschnitt 2.1 (Beschluss
+% 2026-07-25: analytische Herleitung im Repo-gedeckten Text ist
+% belastbarer als eine nicht gelesene Buchquelle).
+% Anhangordnung (Beschluss 2026-07-25): nach erster Erwähnung im Text —
+% A Qubit (2.1), B Konditionierungsformel (8.4), C Code, D Parameter.
+% =====================================================================
+\chapter{Herleitungen zum Qubit}
+\label{anh:qubit}
+
+Dieser Anhang leitet die drei in Abschnitt~\ref{sec:notation}
+festgelegten Qubit-Tatsachen knapp her. Benutzt wird jeweils nur die
+Eigenzerlegung des Hamiltonoperators und Einsetzen; alle drei Aussagen
+sind zusätzlich numerisch bestätigt (Kapitel~\ref{kap:emergente-dynamik},
+Notebooks 01 und 02).
+
+\section*{Präzession}
+
+Sei $H = \tfrac{\omega}{2}\,\sigma_z$ mit Eigenzuständen $\ket{0},
+\ket{1}$ zu den Eigenwerten $\pm\omega/2$, und
+$\ket{\psi_0} = \ket{+x} = (\ket{0} + \ket{1})/\sqrt{2}$. Dann ist
+\begin{equation}
+  \ket{\psi(t)} = e^{-iHt}\ket{\psi_0}
+  = \tfrac{1}{\sqrt{2}}\bigl( e^{-i\omega t/2}\ket{0}
+    + e^{+i\omega t/2}\ket{1} \bigr).
+\end{equation}
+Mit den Koeffizienten $c_0 = e^{-i\omega t/2}/\sqrt{2}$,
+$c_1 = e^{+i\omega t/2}/\sqrt{2}$ folgt
+\begin{equation}
+  \langle \sigma_x \rangle = 2\,\mathrm{Re}\bigl(\overline{c_0}\,c_1\bigr)
+    = \cos(\omega t),
+  \qquad
+  \langle \sigma_y \rangle = 2\,\mathrm{Im}\bigl(\overline{c_0}\,c_1\bigr)
+    = \sin(\omega t).
+\end{equation}
+Numerische Bestätigung: Notebook 02 (Lauf 2 in
+Kapitel~\ref{kap:emergente-dynamik}), maximale Abweichung von
+$\cos/\sin$ am Rundungsboden.
+
+\section*{Rabi-Oszillation}
+
+Sei $H = \Omega_R\,\sigma_x$ mit Eigenzuständen
+$\ket{\pm x} = (\ket{0} \pm \ket{1})/\sqrt{2}$ zu den Eigenwerten
+$\pm\Omega_R$, und $\ket{\psi_0} = \ket{0} =
+(\ket{+x} + \ket{-x})/\sqrt{2}$. Dann ist
+\begin{equation}
+  \ket{\psi(t)}
+  = \tfrac{1}{\sqrt{2}}\bigl( e^{-i\Omega_R t}\ket{+x}
+    + e^{+i\Omega_R t}\ket{-x} \bigr)
+  = \cos(\Omega_R t)\,\ket{0} - i\,\sin(\Omega_R t)\,\ket{1},
+\end{equation}
+also
+\begin{equation}
+  \langle \sigma_z \rangle = |c_0|^2 - |c_1|^2
+  = \cos^2(\Omega_R t) - \sin^2(\Omega_R t) = \cos(2\Omega_R t).
+\end{equation}
+Die Frequenz $2\Omega_R$ ist der Abstand der beiden Eigenwerte.
+Numerische Bestätigung: Notebook 01 (Lauf 1 in
+Kapitel~\ref{kap:emergente-dynamik}), emergente Werte deckungsgleich
+mit der direkt integrierten Evolution.
+
+\section*{Identitätsverschiebung}
+
+Da $c\,\id$ mit jedem Operator vertauscht, gilt
+\begin{equation}
+  e^{-i(H + c\,\id)t} = e^{-ict}\, e^{-iHt}.
+\end{equation}
+Die Ersetzung $H \to H + c\,\id$ multipliziert den Zustand also nur mit
+der globalen Phase $e^{-ict}$; in jedem Erwartungswert
+$\bra{\psi} A \ket{\psi}$ hebt sich diese Phase gegen ihr Konjugiertes
+weg. Numerische Bestätigung: Die Läufe in
+Kapitel~\ref{kap:emergente-dynamik} verwenden verschobene
+Hamiltonoperatoren und reproduzieren die unverschobenen
+Erwartungswerte.

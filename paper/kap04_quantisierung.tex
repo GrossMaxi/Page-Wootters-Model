@@ -1,0 +1,143 @@
+% =====================================================================
+% Kapitel 4 — Warum sich Gravitation nicht störungstheoretisch
+% quantisieren lässt
+% Rohentwurf. Beschluss 2026-07-25: Das Kapitel läuft auf den Übergang zu,
+% der Kapitel 5 auslöst: Störungsansatz versagt an der Planck-Skala →
+% kanonische Quantisierung → Constraint-Form H psi = 0.
+% Referenzen: tHooftVeltman1974, GoroffSagnotti1986 verifiziert
+% (2026-07-25). Einzige offene Marke: vandeVen1992 [PRÜFEN] (Fußnote 4.3).
+% =====================================================================
+\chapter{Warum sich Gravitation nicht störungstheoretisch\\ quantisieren lässt}
+\label{kap:quantisierung}
+
+Der scheinbar direkteste Weg zu einer Quantentheorie der Gravitation
+ist der, der bei allen anderen Kräften funktioniert hat: das Feld in
+kleine Schwankungen um einen festen Hintergrund zerlegen und diese
+Schwankungen quantisieren. Dieses Kapitel skizziert, warum dieser Weg
+bei der Gravitation versagt --- rechnerisch an der Planck-Skala und
+konzeptionell schon davor --- und warum gerade dieses Versagen auf die
+Gleichung führt, um die sich der Rest der Arbeit dreht.
+
+% ---------------------------------------------------------------------
+\section{Der Störungsansatz}
+\label{sec:stoerungsansatz}
+
+Man schreibt die Metrik als Summe aus flachem Hintergrund und kleiner
+Abweichung,
+\begin{equation}
+  g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu},
+  \label{eq:stoerungsansatz}
+\end{equation}
+und behandelt $h_{\mu\nu}$ wie ein gewöhnliches Feld auf der festen
+Bühne $\eta_{\mu\nu}$: Man quantisiert seine Schwingungsmoden --- die
+Quanten heißen Gravitonen --- und berechnet Streuprozesse in
+Störungstheorie, Ordnung für Ordnung in der Kopplung. Für den
+Elektromagnetismus liefert das analoge Vorgehen die
+Quantenelektrodynamik, die genaueste bestätigte Theorie der Physik.
+Der Ansatz ist also nicht naiv; er ist die bewährte Methode.
+
+% ---------------------------------------------------------------------
+\section{Dimensionsanalyse: eine Kopplung mit Einheit}
+\label{sec:dimensionsanalyse}
+
+Der Unterschied zur Elektrodynamik steckt in der Kopplungskonstanten.
+In natürlichen Einheiten ($\hbar = c = 1$) ist die Feinstrukturkonstante
+der Elektrodynamik eine reine Zahl. Die Newton-Konstante dagegen trägt
+eine Einheit: $[G] = \text{Masse}^{-2}$ --- ihre inverse Wurzel
+definiert gerade die Planck-Masse. Eine dimensionsbehaftete Kopplung
+hat eine unmittelbare Konsequenz: Die effektive Stärke der
+Wechselwirkung ist nicht $G$ allein, sondern wächst mit der Energie wie
+die dimensionslose Kombination
+\begin{equation}
+  G \cdot E^2.
+  \label{eq:effektive-kopplung}
+\end{equation}
+Bei alltäglichen und selbst bei Beschleuniger-Energien ist diese Zahl
+absurd klein --- deshalb ist Quantengravitation im Labor unsichtbar.
+Aber sie \emph{wächst} quadratisch mit der Energie, und bei
+$E \sim 1/\sqrt{G}$, der Planck-Skala, wird sie von der Ordnung eins:
+Dort ist jede Ordnung der Störungsreihe so groß wie die vorige, und
+die Entwicklung nach kleinen Schwankungen bricht als Rechenschema
+zusammen.
+
+% ---------------------------------------------------------------------
+\section{Nichtrenormierbarkeit}
+\label{sec:nichtrenormierbarkeit}
+
+Dasselbe Problem zeigt sich technisch in den Unendlichkeiten der
+Störungstheorie. Auch die Elektrodynamik produziert Divergenzen; dort
+lassen sie sich aber in eine \emph{endliche} Zahl von Parametern
+absorbieren --- die Theorie ist renormierbar und bleibt nach dieser
+Buchführung uneingeschränkt vorhersagekräftig. Bei der Gravitation
+erzwingt die dimensionsbehaftete Kopplung in jeder Ordnung der
+Störungsreihe Gegenterme von neuem Typ: 't~Hooft und Veltman fanden die
+ersten solchen Divergenzen in Ein-Schleifen-Rechnungen mit Materie
+\cite{tHooftVeltman1974}. Reine Gravitation ohne Materie erwies sich in
+derselben Ordnung auf der Massenschale dagegen als endlich --- die
+Ein-Schleifen-Rechnung konnte die Frage für die reine Theorie also
+nicht entscheiden, und erst die technisch erheblich aufwendigere
+Zwei-Schleifen-Rechnung von Goroff und Sagnotti zeigte, dass auch die
+reine Gravitation divergiert
+\cite{GoroffSagnotti1986}.\footnote{Der Zwei-Schleifen-Koeffizient
+wurde später von van de Ven unabhängig bestätigt
+\cite{vandeVen1992}\pruefen.} Jeder neue Gegenterm bringt einen
+neuen freien Parameter mit; eine Theorie, die unendlich viele Parameter
+braucht, macht als fundamentale Theorie keine Vorhersagen mehr. Als
+\emph{effektive} Theorie unterhalb der Planck-Skala bleibt die
+störungstheoretische Gravitation dagegen brauchbar --- was das Urteil
+präzisiert, statt es zu mildern: Der Ansatz \eqref{eq:stoerungsansatz}
+ist eine Näherung mit eingebautem Verfallsdatum, und die Planck-Skala
+ist der Punkt, an dem es abläuft.
+
+% ---------------------------------------------------------------------
+\section{Konzeptionelle Einwände}
+\label{sec:konzeptionelle-einwaende}
+
+Neben dem rechnerischen Befund steht ein grundsätzlicherer: Der
+Störungsansatz widerspricht dem Geist der Theorie, die er quantisieren
+soll. Die Zerlegung \eqref{eq:stoerungsansatz} zeichnet einen festen
+Hintergrund aus --- genau die Struktur, deren Abwesenheit Kapitel
+\ref{kap:zwei-theorien} als Kern der allgemeinen Relativitätstheorie
+beschrieben hat. Zwei Beobachtungen machen das konkret.
+
+Erstens die Kausalstruktur: Welche Ereignisse einander beeinflussen
+können, legt in der Relativitätstheorie die Metrik fest. Ist die Metrik
+ein Quantenfeld, können Zustände auftreten, die Überlagerungen
+verschiedener Geometrien sind --- und damit Überlagerungen
+\emph{verschiedener Kausalstrukturen}. Was in einem solchen Zustand
+\glqq raumartig getrennt\grqq{} oder \glqq früher als\grqq{} bedeutet,
+ist nicht mehr wohldefiniert; die Störungstheorie, die ihre Felder auf
+der festen Kausalstruktur von $\eta_{\mu\nu}$ definiert, setzt genau
+das stillschweigend voraus.
+
+Zweitens das Lochargument: Schon die klassische Theorie lehrt, dass
+Raumzeit\emph{punkte} für sich genommen keine physikalische Bedeutung
+tragen --- physikalisch ist nur, was sich in Beziehungen zwischen
+dynamischen Größen ausdrücken lässt. Die Aufspaltung
+\eqref{eq:stoerungsansatz} behandelt die Punkte des Hintergrunds aber
+als benannte Bühnenplätze, auf denen $h_{\mu\nu}$ lebt. Eine
+Quantisierung, die die Lektion der Hintergrundunabhängigkeit ernst
+nimmt, müsste die Geometrie als Ganzes quantisieren --- nicht ihre
+Abweichung von einer willkürlich gewählten Referenz.
+
+% ---------------------------------------------------------------------
+\section{Der Übergang: von der Störungstheorie zum Constraint}
+\label{sec:uebergang-constraint}
+
+Der Zusammenbruch der Störungstheorie erzwingt keinen bestimmten
+Ausweg; er hat mehrere Antworten gefunden. Die Stringtheorie ersetzt
+die punktförmigen Quanten durch ausgedehnte Objekte und behält dabei
+einen Hintergrund; das Programm der asymptotischen Sicherheit bleibt
+feldtheoretisch und sucht nichtperturbativ nach einem konsistenten
+Hochenergieverhalten. Diese Arbeit folgt keinem dieser Wege, sondern
+der \emph{kanonischen} Route --- der Quantisierung der Theorie als
+Ganzem in ihrer Hamiltonschen Form ---, und zwar aus einem gezielten
+Grund: Auf dieser Route entsteht die Constraint-Form der Grundgleichung
+und mit ihr das Problem der Zeit, der Gegenstand dieser Arbeit. Der
+Preis der kanonischen Route wird sofort sichtbar
+werden: Die Hamiltonsche Form einer hintergrundunabhängigen Theorie
+besteht aus Zwangsbedingungen, und ihre Quantisierung führt nicht auf
+eine Schrödinger-Gleichung mit Zeitparameter, sondern auf die
+Constraint-Gleichung $\hat{H}\,\Psi = 0$ --- eine Gleichung ohne Zeit.
+Sie ist Gegenstand des nächsten Kapitels, und mit ihr beginnt das
+Problem, dem diese Arbeit gilt.

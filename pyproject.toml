@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paw-zeit"
+version = "0.1.0"
+description = "Page-Wootters-Spielzeugmodell: emergente Zeit aus einem zeitlosen Quantenuniversum"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "paw-zeit" }]
+keywords = ["quantum-gravity", "page-wootters", "emergent-time", "wheeler-dewitt"]
+dependencies = [
+    "numpy>=1.21",
+    "matplotlib>=3.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+notebooks = ["jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

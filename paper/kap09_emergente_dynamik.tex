@@ -1,0 +1,232 @@
+% =====================================================================
+% Kapitel 9 — Emergente Dynamik
+% Rohentwurf. Alle Zahlen wörtlich aus ERGEBNISSE.md (Notebook 01 und 02).
+% Abbildung: figures/02_vergleich.png (= "Abbildung 1" der Gliederung).
+% Die Zirkularität des Fits wird in Abschnitt 9.4 offen behandelt
+% (Vorgabe: Aussage entsteht erst aus Fit UND Residuum zusammen).
+% =====================================================================
+\chapter{Emergente Dynamik}
+\label{kap:emergente-dynamik}
+
+Dieses Kapitel führt die erste der drei Rechnungen durch: die Reproduktion
+des Page--Wootters-Resultats im kommensurablen Fall. Geprüft werden zwei
+Dinge, die erst gemeinsam eine Aussage ergeben --- dass der
+Verlaufszustand die zeitlose Zwangsbedingung numerisch tatsächlich erfüllt
+(Residuum), und dass die aus ihm konditionierte Dynamik mit der
+analytischen Lösung der Schrödinger-Gleichung übereinstimmt (Vergleich).
+Warum keiner der beiden Befunde für sich genommen trägt, diskutiert
+Abschnitt~\ref{sec:zirkularitaet} offen.
+
+% ---------------------------------------------------------------------
+\section{Aufbau der Rechnung}
+\label{sec:dyn-aufbau}
+
+Es werden zwei unabhängige Läufe mit unterschiedlichen Parametern
+betrachtet; beide verwenden das Instrumentarium aus
+Kapitel~\ref{kap:modell} und sind mit den in Anhang~\ref{anh:code} beschriebenen
+Skripten vollständig reproduzierbar.
+
+\paragraph{Lauf 1 (qualitativ, Notebook 01).}
+Eine Uhr mit $d = 16$ Zeigerstellungen ($\omega = 1{,}0$) und ein Qubit
+mit
+\begin{equation}
+  \HSys = -\tfrac{d}{2}\,\id + \sigma_x = -8\,\id + \sigma_x,
+  \label{eq:hsys-lauf1}
+\end{equation}
+dessen Eigenwerte $-7$ und $-9$ beide negativ und ganzzahlig sind --- die
+Kommensurabilitätsbedingung \eqref{eq:kommensurabilitaet} ist also
+erfüllt. Der Anfangszustand ist $\ket{\psi_0} = \ket{0}_z$. Da
+$\ket{0}_z$ kein Eigenzustand von $\sigma_x$ ist, oszilliert
+$\langle \sigma_z \rangle$ unter dieser Dynamik (Rabi-Oszillation,
+Abschnitt~\ref{sec:notation}): Das liefert eine nichttriviale
+Zeitabhängigkeit, an der sich die emergente Dynamik ablesen lässt.
+
+Der ausdrückliche Zweck dieses Laufs liegt in der Wahl von $\sigma_x$:
+Anders als in Lauf 2 ist $\HSys$ hier in der Rechenbasis --- der Basis,
+in der auch Uhrzustände und Tensorprodukt aufgestellt werden --- gerade
+\emph{nicht} diagonal; Eigenzustände von $\HSys$ und Rechenbasis fallen
+nicht zusammen. Lauf 1 prüft damit, dass die Konstruktion nicht davon
+abhängt, dass System- und Uhrbasis in irgendeinem Sinne
+\glqq zusammenpassen\grqq: Verlaufszustand, Kern und Konditionierung sind
+basisunabhängig definiert, und das soll sich auch numerisch zeigen.
+
+\paragraph{Lauf 2 (quantitativ, Notebook 02).}
+Eine Uhr mit $d = 24$ Zeigerstellungen ($\omega = 1{,}0$) und ein
+präzedierender Spin,
+\begin{equation}
+  \HSys = \tfrac{1}{2}\omega\,\sigma_z - \tfrac{3}{2}\omega\,\id,
+  \label{eq:hsys-lauf2}
+\end{equation}
+mit Eigenwerten $-1$ und $-2$. Der Term $-\tfrac{3}{2}\omega\,\id$ ist
+genau die in Abschnitt~\ref{sec:kommensurabilitaet} angekündigte
+Verschiebung: Er schiebt die Eigenwerte $\pm\omega/2$ des reinen
+Präzessionsterms auf kommensurable Werte und erzeugt dabei nur eine
+globale Phase, die alle Erwartungswerte unberührt lässt. Der
+Anfangszustand ist $\ket{\psi_0} = \ket{+x} = (\ket{0} + \ket{1})/\sqrt{2}$.
+Für diese Wahl ist die analytische Lösung der Schrödinger-Gleichung
+elementar (Präzession, Abschnitt~\ref{sec:notation}): Der Bloch-Vektor
+rotiert in der $x$-$y$-Ebene, und es gilt
+\begin{equation}
+  \langle \sigma_x \rangle(t) = \cos(\omega t), \qquad
+  \langle \sigma_y \rangle(t) = \sin(\omega t).
+  \label{eq:analytische-referenz}
+\end{equation}
+Diese geschlossene Referenz ist der Grund für die Wahl des Modells: Die
+konditionierte Dynamik lässt sich nicht nur gegen eine unabhängige
+Numerik, sondern gegen exakte Ausdrücke prüfen.
+
+In beiden Läufen wird der Verlaufszustand \eqref{eq:historystate}
+konstruiert, auf alle $d$ Zeigerstellungen konditioniert und aus den
+bedingten Zuständen der Verlauf der Erwartungswerte über das Zeitraster
+\eqref{eq:zeitraster} berechnet.
+
+% ---------------------------------------------------------------------
+\section{Residuum der Zwangsbedingung}
+\label{sec:residuum}
+
+Zuerst die Frage, ob der konstruierte Verlaufszustand überhaupt ein
+physikalischer Zustand der zeitlosen Theorie ist. Das Notebook zu Lauf 1
+prüft dies zunächst als Ja/Nein-Test: Die Funktion
+\texttt{is\_physical\_state} vergleicht $\lVert \Hges \dket{\Psi} \rVert$
+mit der Toleranz $10^{-9}$ und liefert
+\begin{center}
+  \texttt{Verlaufszustand ist physikalisch (H\_ges|Psi>=0): True}
+\end{center}
+Ein boolescher Test genügt hier aber nicht, denn
+Abschnitt~\ref{sec:zirkularitaet} knüpft die Aussage des Kapitels
+ausdrücklich an das quantitative Residuum. Deshalb wird das Residuum für
+beide Läufe ausgewertet (Skript \texttt{04\_residuen.py}, Anhang~\ref{anh:code}). Es
+liegt bei etwa $1 \times 10^{-14}$ in Lauf 1 und etwa
+$7 \times 10^{-14}$ in Lauf 2.
+
+Für die Einordnung dieser Zahlen ist $\omega$ die falsche
+Vergleichsskala, denn $\Hges$ operiert auf deutlich größeren
+Eigenwerten. Seine Spektralnorm ist der größte Betrag unter den
+Eigenwerten $\omega n + E_j$ --- eine exakte, strukturelle Größe, kein
+Messwert. Da diese Eigenwerte sowohl in $n$ als auch in $E_j$ monoton
+wachsen, kommen als betragsgrößter Wert nur die beiden Extreme infrage:
+der größte Eigenwert $(d-1)\,\omega + \max_j E_j$ (bei $n = d-1$) und
+der kleinste $\min_j E_j$ (bei $n = 0$). Allgemein gilt also
+\begin{equation}
+  \lVert \Hges \rVert_{\mathrm{op}}
+  = \max\Bigl( \bigl| (d-1)\,\omega + \max_j E_j \bigr|,\;
+               \bigl| \min_j E_j \bigr| \Bigr).
+  \label{eq:spektralnorm}
+\end{equation}
+In Lauf 1 dominiert der zweite Term: $|\min_j E_j| = 9\,\omega$
+gegenüber $|15\,\omega - 7\,\omega| = 8\,\omega$, also
+$\lVert \Hges \rVert_{\mathrm{op}} = 9\,\omega$. In Lauf 2 dominiert
+der erste: $23\,\omega - 1\,\omega = 22\,\omega$ gegenüber
+$|-2\,\omega| = 2\,\omega$, also $22\,\omega$. Das maßstabsfreie Gütemaß ist das \emph{relative} Residuum
+$\lVert \Hges \dket{\Psi} \rVert / \lVert \Hges \rVert_{\mathrm{op}}$;
+es beträgt etwa $10^{-15}$ (Lauf 1) bzw. etwa $3 \times 10^{-15}$
+(Lauf 2) und entspricht damit wenigen bis einigen zehn Vielfachen des
+Maschinenepsilons $\varepsilon \approx 2 \times 10^{-16}$
+doppeltgenauer Gleitkommaarithmetik --- genau die Größenordnung, die
+Rundungsfehler einer Kette von Matrixoperationen erwarten lassen. Das
+legt nahe, dass die Zwangsbedingung im Rahmen der numerischen
+Darstellbarkeit exakt erfüllt ist, wie es die Herleitung in
+Abschnitt~\ref{sec:kommensurabilitaet} für kommensurable Spektren
+verlangt. Eine strengere Aussage als diese Verträglichkeit lässt sich
+aus einer einzelnen Gleitkommarechnung nicht gewinnen und wird hier auch
+nicht behauptet.
+
+Eine methodische Bemerkung zur berichteten Stellenzahl: Größen am
+Rundungsboden sind nur in ihrer Größenordnung reproduzierbar, nicht in
+ihren Ziffern. Das dokumentiert der Umgebungsvergleich in ERGEBNISSE.md
+--- dieselbe Rechnung liefert für das Lauf-2-Residuum je nach
+Python-, NumPy- und BLAS-Version $7{,}396 \times 10^{-14}$ bzw.
+$7{,}421 \times 10^{-14}$, die dritte signifikante Stelle ist also
+Umgebungsrauschen. Solche Größen werden in dieser Arbeit deshalb
+durchgehend größenordnungsmäßig angegeben; gefittete Exponenten und
+strukturelle Größen wie die Spektralnormen sind davon nicht betroffen.
+
+% ---------------------------------------------------------------------
+\section{Konditionierte Dynamik gegen analytische Lösung}
+\label{sec:vergleich}
+
+Abbildung~\ref{fig:vergleich} zeigt das zentrale Ergebnis von Lauf 2: die
+konditionierten Erwartungswerte $\langle \sigma_x \rangle(t_k)$ und
+$\langle \sigma_y \rangle(t_k)$ an den $24$ Stützstellen des Uhrrasters,
+zusammen mit den analytischen Kurven \eqref{eq:analytische-referenz} auf
+einem feinen Zeitraster. Die Punkte liegen auf den Kurven; quantitativ
+liegt die maximale Abweichung über alle Stützstellen,
+$\max_k | \langle \sigma_x \rangle(t_k) - \cos(\omega t_k) |$ bzw.
+$\max_k | \langle \sigma_y \rangle(t_k) - \sin(\omega t_k) |$, bei etwa
+$8 \times 10^{-15}$ und etwa $6 \times 10^{-15}$. Auch diese Werte
+liegen im Bereich des Rundungsrauschens: Die aus dem zeitlosen Gesamtzustand
+konditionierte Dynamik ist von der analytischen Schrödinger-Lösung
+numerisch nicht zu unterscheiden. Abbildung~\ref{fig:rabi} zeigt das
+entsprechende Bild für Lauf 1 ($d = 16$, Rabi- statt
+Präzessionsdynamik, $\HSys$ nicht diagonal in der Rechenbasis): Auch
+hier liegen die emergenten Werte deckungsgleich auf der direkt
+integrierten Schrödinger-Evolution.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{01_emergente_zeit.png}
+  \caption{Emergente Dynamik in Lauf 1 ($d = 16$, $\omega = 1{,}0$,
+    $\HSys = -8\,\id + \sigma_x$, $\ket{\psi_0} = \ket{0}_z$). Punkte:
+    konditionierte Erwartungswerte $\langle \sigma_z \rangle(t_k)$;
+    Linie: direkt integrierte Schrödinger-Evolution. Zweck dieses Laufs
+    ist der Basistest: Wegen des $\sigma_x$-Terms ist $\HSys$ in der
+    Rechenbasis nicht diagonal, die Eigenbasis des Systems und die Basis
+    der Uhrkonstruktion fallen also nicht zusammen --- die
+    Übereinstimmung zeigt, dass die emergente Dynamik davon unabhängig
+    ist.}
+  \label{fig:rabi}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{02_vergleich.png}
+  \caption{Emergente Dynamik gegen analytische Lösung (Lauf 2, $d = 24$,
+    $\omega = 1{,}0$). Punkte: konditionierte Erwartungswerte
+    $\langle \sigma_x \rangle$ (Kreise) und $\langle \sigma_y \rangle$
+    (Quadrate) an den $24$ Zeigerstellungen der Uhr. Linien: analytische
+    Referenz $\cos(\omega t)$ und $\sin(\omega t)$. Die maximale
+    Abweichung zwischen Punkten und Kurven liegt bei etwa
+    $8 \times 10^{-15}$.}
+  \label{fig:vergleich}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Was dieser Vergleich zeigt --- und was nicht}
+\label{sec:zirkularitaet}
+
+An dieser Stelle ist eine ehrliche Einschränkung nötig, ohne die das
+Ergebnis überbewertet würde. Der Verlaufszustand \eqref{eq:historystate}
+wird \emph{aus} der Schrödinger-Lösung konstruiert: In seine Definition
+geht $e^{-i \HSys t_k} \ket{\psi_0}$ explizit ein, und die
+Konditionierung gibt diesen Faktor nach
+Gl.~\eqref{eq:emergente-dynamik} exakt zurück. Dass die Punkte in
+Abbildung~\ref{fig:vergleich} auf den analytischen Kurven liegen, ist
+für sich genommen also keine physikalische Erkenntnis, sondern
+weitgehend eine Konsistenzprüfung der Implementierung --- der Vergleich
+prüft, dass Konstruktion, Konditionierung und Erwartungswertbildung
+zusammen die Identität reproduzieren, die Kapitel~\ref{kap:modell}
+algebraisch herleitet. Wer nur den Fit betrachtet, hat einen Zirkel vor
+sich.
+
+Die physikalische Aussage entsteht erst aus der \emph{Kombination} beider
+Befunde dieses Kapitels. Das Residuum aus
+Abschnitt~\ref{sec:residuum} zeigt,
+dass derselbe Zustand, dessen Konditionierung die Schrödinger-Dynamik
+liefert, ein Element des Kerns von $\Hges$ ist --- also ein nach den
+Regeln der zeitlosen Theorie zulässiger Zustand, der unter der
+Gesamtdynamik strikt invariant ist:
+$e^{-i\Hges t}\dket{\Psi} = \dket{\Psi}$ für alle $t$. Erst zusammen
+ergeben beide Teile den Satz, um den es Page und Wootters
+\cite{PageWootters1983} ging: Es existiert ein Zustand, der
+\emph{gleichzeitig} die zeitlose Zwangsbedingung erfüllt \emph{und}
+in seinen Uhr-System-Korrelationen eine vollständige, quantitativ
+korrekte Schrödinger-Dynamik trägt. Keine der beiden Eigenschaften ist
+ohne die andere bemerkenswert; ihre Vereinbarkeit ist der Inhalt des
+reproduzierten Resultats.
+
+Offen bleibt nach diesem Kapitel eine naheliegende Frage: Die exakte
+Erfüllung der Zwangsbedingung beruhte auf der Kommensurabilität des
+Spektrums --- einer scharfen, auf den ersten Blick feinabgestimmten
+Bedingung. Ob die Konstruktion zusammenbricht, sobald diese Bedingung
+verletzt wird, oder ob sie kontrolliert degradiert, ist Gegenstand des
+nächsten Kapitels.

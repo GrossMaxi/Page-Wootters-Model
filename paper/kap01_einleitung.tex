@@ -1,0 +1,109 @@
+% =====================================================================
+% Kapitel 1 — Einleitung
+% Rohentwurf. Enthält die verbindliche Einordnung aus GLIEDERUNG.md
+% (Reproduktion + Robustheitsstudien, kein Anspruch auf neue Physik)
+% und den Beschluss zur Rolle von Teil I/II (Kontext aus der Literatur,
+% kein eigener Beitrag).
+% =====================================================================
+\chapter{Einleitung}
+\label{kap:einleitung}
+
+% ---------------------------------------------------------------------
+\section{Die Frage}
+\label{sec:frage}
+
+Jede physikalische Theorie, die wir haben, benutzt die Zeit --- aber
+keine erklärt sie auf dieselbe Weise. Die allgemeine
+Relativitätstheorie macht die Zeit zu einer dynamischen, lokalen
+Größe ohne ausgezeichneten Welttakt; die Quantenmechanik behandelt sie
+als äußeren Parameter, der selbst nicht gemessen wird. Solange beide
+Theorien in getrennten Bereichen arbeiten, stört das niemanden. Es
+wird zum Problem, sobald man die Gravitation quantisieren will: Die
+kanonische Quantisierung der allgemeinen Relativitätstheorie führt auf
+eine Grundgleichung --- die Wheeler--DeWitt-Gleichung $\hat H \Psi = 0$
+---, in der keine Zeit mehr vorkommt. Der Zustand des Universums wäre,
+wörtlich genommen, statisch. Was bedeutet Zeit, wenn die Raumzeit
+selbst quantisiert wird --- und woher kommt die offensichtlich
+zeitliche Welt, wenn die Grundgleichung keine Zeit enthält?
+
+Eine der ältesten und zugleich konkretesten Antworten stammt von Page
+und Wootters: Zeit sei keine Bühne, sondern eine Korrelation ---
+zwischen einem Teilsystem, das als Uhr dient, und dem Rest, dessen
+Zustände sich nach den Zeigerstellungen der Uhr ordnen lassen. Ein
+statischer Gesamtzustand kann auf diese Weise eine vollständige
+Dynamik seiner Teile enthalten. Ob diese Konstruktion trägt, wie
+empfindlich sie von ihren Voraussetzungen abhängt und woran man ihren
+Zusammenbruch erkennen würde, ist der Gegenstand dieser Arbeit.
+
+% ---------------------------------------------------------------------
+\section{Was diese Arbeit leistet --- und was nicht}
+\label{sec:leistung}
+
+Diese Arbeit ist eine eigenständige Reproduktion des
+Page--Wootters-Resultats von 1983 in einem endlichdimensionalen
+Modell, ergänzt um eigene numerische Robustheitsstudien. Sie erhebt
+keinen Anspruch auf neue Physik. Diese Einordnung ist keine
+Bescheidenheitsfloskel, sondern das Programm: Reproduzieren heißt
+hier, jede Behauptung an selbst geschriebenem, offengelegtem Code
+nachzurechnen; Robustheit prüfen heißt, die Konstruktion gezielt zu
+beschädigen und zu messen, wie sie versagt. Der Ertrag sind
+quantitative Aussagen --- wie schnell die Zwangsbedingung unter
+Verstimmung verletzt wird, wo Resonanzen liegen und wo sie ausbleiben,
+welche Messgrößen strukturell blind sind ---, deren Wert gerade darin
+liegt, dass sie überprüfbar und begrenzt sind.
+
+Alle numerischen Ergebnisse dieser Arbeit sind mit dem eigens dafür
+entwickelten Python-Paket \texttt{paw\_zeit} erzeugt und vollständig
+reproduzierbar; Codeverzeichnis und Anleitung stehen in
+Anhang~\ref{anh:code}. Zum Verfahren gehört durchgehend, jede Zahl
+daraufhin zu prüfen, ob sie Physik oder Artefakt ist --- der
+Numerik, des Gitters, der Auswerteheuristik ---, und Artefakte zu
+dokumentieren statt zu glätten. Größen am numerischen Rundungsboden
+werden deshalb nur größenordnungsmäßig angegeben, gekennzeichnete
+Hypothesen bleiben Hypothesen, und die Grenzen des Modells haben ein
+eigenes Kapitel.
+
+Zur Rolle der beiden ersten Teile: Teil I und II sind einführender
+Kontext aus der Literatur und beanspruchen keine Eigenständigkeit; der
+eigene Anteil dieser Arbeit liegt in Teil III und seiner Auswertung in
+Teil IV.
+
+% ---------------------------------------------------------------------
+\section{Aufbau}
+\label{sec:aufbau}
+
+Teil I entwickelt, warum die Eingangsfrage überhaupt entsteht:
+Kapitel~\ref{kap:zwei-theorien} stellt die unvereinbaren Zeitbegriffe
+von Relativitätstheorie und Quantenmechanik gegenüber und legt zugleich
+Notation und Voraussetzungen fest; Kapitel~\ref{kap:kaluza-klein}
+zeigt am historischen Beispiel Kaluza--Klein, dass klassische
+Vereinheitlichung das Quantisierungsproblem nicht berührt;
+Kapitel~\ref{kap:quantisierung} skizziert, warum die
+störungstheoretische Quantisierung der Gravitation versagt und warum
+gerade dieses Versagen auf die kanonische Route führt.
+
+Teil II führt zum Kern des Problems: Kapitel~\ref{kap:wdw} zur
+Wheeler--DeWitt-Gleichung und dem Problem der Zeit,
+Kapitel~\ref{kap:relational} zum relationalen Ausweg von Page und
+Wootters samt der Rechtfertigung, ihn an einem Spielzeugmodell zu
+untersuchen, Kapitel~\ref{kap:einwaende} zu den bekannten Einwänden
+und dazu, welchen Teilaspekt eine numerische Untersuchung überhaupt
+prüfen kann.
+
+Teil III ist der Kern der Arbeit: Kapitel~\ref{kap:modell} baut das
+Modell auf --- zyklische Uhr, Qubit, Zwangsbedingung, Konditionierung
+---, Kapitel~\ref{kap:emergente-dynamik} reproduziert die emergente
+Schrödinger-Dynamik aus dem statischen Zustand,
+Kapitel~\ref{kap:verstimmung} vermisst die Robustheit gegen
+Verstimmung, und Kapitel~\ref{kap:resonanzen} prüft die vorhergesagte
+Resonanzstruktur samt ihrer Fehlstellen.
+
+Teil IV ordnet ein: Kapitel~\ref{kap:negativbefunde} behandelt zwei
+Negativbefunde --- einen davon mit struktureller Begründung und
+eigener Gültigkeitsgrenze ---, Kapitel~\ref{kap:grenzen} zieht die
+Grenzen des Modells, und Kapitel~\ref{kap:ausblick} nennt konkrete
+offene Punkte. Die Anhänge enthalten die Herleitungen zum Qubit
+(Anhang~\ref{anh:qubit}), die Herleitung der Konditionierungsformel
+(Anhang~\ref{anh:konditionierung}), das Codeverzeichnis mit
+Reproduktionsanleitung (Anhang~\ref{anh:code}) und die vollständigen
+Parameterlisten (Anhang~\ref{anh:parameter}).

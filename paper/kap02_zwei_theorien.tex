@@ -1,0 +1,220 @@
+% =====================================================================
+% Kapitel 2 — Zwei unvereinbare Theorien
+% Rohentwurf. 2.1 = "Notation und Voraussetzungen" (Beschluss 2026-07-25):
+% legt fest statt zu erklären; trägt insbesondere die Kronecker-
+% Konvention, von der die Reshape-Formel in Kap. 8.4 abhängt, und den
+% Qubit-Unterabschnitt (Bloch, Präzession, Rabi), auf den Kap. 9 baut.
+% Referenzen: Pauli1933 verifiziert (2026-07-25). Sakurai/MTW wieder
+% entfernt (nicht gelesen); Qubit-Tatsachen über Anhang A hergeleitet.
+% LeonMaccone2017 (in 2.4 zitiert) trägt noch [PRÜFEN].
+% =====================================================================
+\chapter{Zwei unvereinbare Theorien}
+\label{kap:zwei-theorien}
+
+Die moderne Physik ruht auf zwei Theorien, die in ihren jeweiligen
+Bereichen präzise bestätigt sind und sich doch in einem Punkt
+grundsätzlich widersprechen: in der Rolle, die sie der Zeit geben.
+Dieses Kapitel stellt beide Auffassungen einander gegenüber und zeigt
+an Paulis klassischem Argument, dass der Widerspruch kein
+Schönheitsfehler ist, sondern in der Quantenmechanik strukturell
+verankert. Zuvor legt Abschnitt~\ref{sec:notation} die Notation und die
+Konventionen fest, die im Rest der Arbeit gelten.
+
+% ---------------------------------------------------------------------
+\section{Notation und Voraussetzungen}
+\label{sec:notation}
+
+Dieser Abschnitt erklärt nicht, er legt fest. Vorausgesetzt werden
+Grundkenntnisse der Quantenmechanik, wie sie jedes einführende
+Lehrbuch vermittelt; wer die folgenden Festlegungen lesen kann, hat
+alles, was der Rechenteil braucht.
+
+\paragraph{Zustände und Operatoren.}
+Zustände werden in Dirac-Notation geschrieben: $\ket{\psi}$ ist ein
+normierter Vektor eines komplexen Hilbertraums, $\bra{\psi}$ das
+zugehörige Duale, $\braket{\varphi}{\psi}$ das Skalarprodukt (linear im
+zweiten, konjugiert-linear im ersten Argument) und
+$\ket{\varphi}\!\bra{\psi}$ ein Operator. Zustände des
+zusammengesetzten Uhr-System-Raums tragen zur Unterscheidung eine
+Doppelklammer, $\dket{\Psi}$. Ein Operator $A$ heißt hermitesch, wenn
+$A = A^\dagger$, und unitär, wenn $U^\dagger U = \id$; verwendet werden
+diese Begriffe rein operativ --- hermitesche Operatoren stellen
+Observablen und Hamiltonoperatoren, sie haben reelle Eigenwerte und
+eine Orthonormalbasis aus Eigenvektoren; unitäre Operatoren stellen
+Zeitentwicklungen, $U(t) = e^{-iHt}$. Der Erwartungswert einer
+Observablen $A$ im Zustand $\ket{\psi}$ ist
+$\langle A \rangle = \bra{\psi} A \ket{\psi}$.
+
+\paragraph{Einheiten.}
+Durchgehend gilt $\hbar = 1$. Energien und Frequenzen haben damit
+dieselbe Einheit (inverse Zeit); die Energieskala $\omega$ der später
+eingeführten Uhr ist zugleich ihre Kreisfrequenz.
+
+\paragraph{Tensorprodukt und Kronecker-Konvention.}
+Der Hilbertraum eines zusammengesetzten Systems ist das Tensorprodukt
+der Teilräume. Für die Rechnungen dieser Arbeit ist die
+Komponenten-Konvention wesentlich, weil an ihr die spätere
+Matrix-Umformung hängt. Festgelegt wird die Kronecker-Konvention: Für
+$u \in \mathbb{C}^{d_U}$ (erster Faktor) und
+$s \in \mathbb{C}^{d_S}$ (zweiter Faktor) hat $u \otimes s$ die
+Komponenten
+\begin{equation}
+  (u \otimes s)_{m \cdot d_S + j} = u_m\, s_j,
+  \qquad m = 0, \dots, d_U - 1, \quad j = 0, \dots, d_S - 1.
+  \label{eq:kronecker-konvention}
+\end{equation}
+Der Index des ersten Faktors läuft also \glqq langsam\grqq, der des
+zweiten \glqq schnell\grqq. Zwei Konsequenzen werden ständig benutzt.
+Erstens wirkt ein Produktoperator komponentenweise auf die Faktoren,
+$(A \otimes B)(u \otimes s) = (Au) \otimes (Bs)$. Zweitens lässt sich
+jeder Vektor $\Psi \in \mathbb{C}^{d_U \cdot d_S}$ durch bloßes
+Umgruppieren seiner Komponenten (\emph{reshape}) als
+$d_U \times d_S$-Matrix $\Psi_{m,j}$ lesen --- Zeilenindex erster
+Faktor, Spaltenindex zweiter Faktor. Auf genau dieser Lesart beruht der
+Rechenweg der Konditionierung in
+Abschnitt~\ref{sec:konditionierung}.
+
+\paragraph{Das Qubit.}
+Das einzige physikalische System dieser Arbeit ist das
+Zweiniveausystem (Qubit) mit Hilbertraum $\mathbb{C}^2$ und
+Standardbasis $\ket{0}, \ket{1}$. Seine Observablen werden von den
+Pauli-Matrizen aufgespannt:
+\begin{equation}
+  \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
+  \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix};
+  \label{eq:pauli-matrizen}
+\end{equation}
+jede hermitesche $2 \times 2$-Matrix ist eine reelle Linearkombination
+von $\id, \sigma_x, \sigma_y, \sigma_z$. Der Zustand eines Qubits wird
+anschaulich durch seinen \emph{Bloch-Vektor}
+$\vec{r} = (\langle \sigma_x \rangle, \langle \sigma_y \rangle,
+\langle \sigma_z \rangle)$ beschrieben; für reine Zustände hat er die
+Länge eins. Drei Tatsachen werden im Haupttext ohne Herleitung
+verwendet; Anhang~\ref{anh:qubit} leitet sie knapp her, und
+Kapitel~\ref{kap:emergente-dynamik} bestätigt sie numerisch:
+
+\emph{Präzession:} Unter $H = \tfrac{\omega}{2}\,\sigma_z$ rotiert der
+Bloch-Vektor mit Kreisfrequenz $\omega$ um die $z$-Achse. Startet das
+Qubit in $\ket{+x} = (\ket{0} + \ket{1})/\sqrt{2}$, gilt
+$\langle \sigma_x \rangle(t) = \cos(\omega t)$ und
+$\langle \sigma_y \rangle(t) = \sin(\omega t)$.
+
+\emph{Rabi-Oszillation:} Unter $H = \Omega_R\,\sigma_x$ pendelt ein in
+$\ket{0}$ gestartetes Qubit periodisch zwischen den Basiszuständen,
+$\langle \sigma_z \rangle(t) = \cos(2\Omega_R t)$; die Frequenz
+$2\Omega_R$ ist der Abstand der beiden Eigenwerte $\pm\Omega_R$. Die
+Rabi-Frequenz trägt den Index $R$, um sie von $\omega$ zu
+unterscheiden, das in dieser Arbeit durchgehend für die Energieskala
+der Uhr reserviert ist.
+
+\emph{Identitätsverschiebung:} Die Ersetzung $H \to H + c\,\id$ ändert
+die Zeitentwicklung nur um die globale Phase $e^{-ict}$ und lässt alle
+Erwartungswerte unverändert. Von dieser Freiheit macht der Rechenteil
+wiederholt Gebrauch, um Spektren in eine gewünschte Lage zu schieben.
+
+% ---------------------------------------------------------------------
+\section{Die allgemeine Relativitätstheorie: Raumzeit als Dynamik}
+\label{sec:art}
+
+In der allgemeinen Relativitätstheorie ist die Raumzeitgeometrie ---
+mathematisch: das metrische Feld --- keine Bühne, sondern Mitspieler.
+Die Metrik bestimmt, wie Uhren gehen und Maßstäbe messen, und sie wird
+ihrerseits durch die Verteilung von Materie und Energie bestimmt; beide
+Richtungen zusammen bilden die Einsteinschen Feldgleichungen.
+% TODO [BELEG]: Aussage derzeit ohne Quelle. MTW-Zitation entfernt
+% (nicht gelesen). Beleg nachtragen, sobald eine tatsächlich gelesene
+% ART-Quelle feststeht (s. FORTSCHRITT.md, Belegstand Teil I/II).
+Es gibt keinen von der Dynamik ausgenommenen
+Hintergrund: keinen absoluten Raum, der festlegt, wo etwas ist, und
+keine absolute Zeit, die festlegt, wann. Diese
+\emph{Hintergrundunabhängigkeit} ist keine philosophische Zutat,
+sondern der mathematische Kern der Theorie --- ihre Gleichungen
+behalten unter beliebigen glatten Umbenennungen der Raumzeitpunkte ihre
+Form, und physikalisch bedeutsam sind nur Beziehungen zwischen
+dynamischen Größen.
+
+Für die Zeit heißt das: Sie ist in der allgemeinen
+Relativitätstheorie eine \emph{abgeleitete, lokale} Größe. Was eine Uhr
+anzeigt, hängt von ihrer Weltlinie im Gravitationsfeld ab; zwei Uhren
+können verschieden altern, und keine von beiden hat recht. Eine
+ausgezeichnete, global gültige Zeitvariable kennt die Theorie nicht ---
+und braucht sie nicht.
+
+% ---------------------------------------------------------------------
+\section{Die Quantenmechanik: Zeit als externer Parameter}
+\label{sec:qm-zeit}
+
+Die Quantenmechanik behandelt die Zeit entgegengesetzt. In der
+Schrödinger-Gleichung
+\begin{equation}
+  i\,\frac{\partial}{\partial t}\ket{\psi(t)} = H \ket{\psi(t)}
+  \label{eq:schroedinger}
+\end{equation}
+ist $t$ ein reeller \emph{Parameter}: eine von außen vorgegebene
+Größe, entlang derer sich der Zustand entwickelt. Alle anderen
+messbaren Größen der Theorie --- Ort, Impuls, Energie, Spin --- werden
+durch hermitesche Operatoren dargestellt; sie haben Spektren,
+Eigenzustände, Unschärfen. Die Zeit hat nichts davon. Es gibt in der
+Standard-Quantenmechanik keinen Zeitoperator, keine
+\glqq Zeitmessung am System\grqq{} im Sinne des Messpostulats, keinen
+Eigenzustand der Zeit. Der Kontrast zum Ort ist auffällig: Ort und Zeit,
+die die Relativitätstheorie als Koordinaten derselben Raumzeit
+behandelt, stehen in der Quantenmechanik auf verschiedenen Seiten der
+Trennlinie zwischen Observable und Parameter.
+
+Man könnte vermuten, das sei bloß historische Nachlässigkeit --- ein
+fehlendes Kapitel, das sich durch die Definition eines geeigneten
+Zeitoperators nachtragen ließe. Dass dem nicht so ist, zeigt ein
+Argument, das Pauli bereits 1933 in einer Fußnote festgehalten hat.
+
+% ---------------------------------------------------------------------
+\section{Paulis Argument}
+\label{sec:pauli-argument}
+
+Pauli betrachtete die Forderung, die ein Zeitoperator erfüllen müsste
+\cite{Pauli1933}: ein selbstadjungierter Operator $\hat{T}$,
+der zum Hamiltonoperator $H$ kanonisch konjugiert ist,
+$[\hat{T}, H] = i$ --- so wie der Ort zum Impuls. Aus dieser
+Vertauschungsrelation folgt aber, dass $e^{-i\varepsilon \hat{T}}$ für
+jedes reelle $\varepsilon$ das Energiespektrum um $\varepsilon$
+verschiebt: Zu jedem Energieeigenwert $E$ gehörte dann auch
+$E + \varepsilon$ --- für beliebige $\varepsilon$, auch beliebig
+negative. Das Spektrum von $H$ müsste also die gesamte reelle Achse
+ausfüllen; insbesondere gäbe es keine tiefste Energie.
+
+Genau das ist physikalisch unhaltbar. Ein Hamiltonoperator ohne untere
+Schranke beschreibt Materie ohne Grundzustand: Jedes System könnte
+unbegrenzt Energie abgeben und dabei in immer tiefere Zustände fallen
+--- stabile Atome, stabile Festkörper, eine stabile Welt gäbe es nicht.
+Die Existenz eines Grundzustands erzwingt ein nach unten beschränktes
+Spektrum, und ein nach unten beschränktes Spektrum verträgt sich nicht
+mit einem kanonisch konjugierten, selbstadjungierten Zeitoperator. Der
+externe Zeitparameter der Quantenmechanik ist demnach keine
+Bequemlichkeit, sondern erzwungen: Die Theorie \emph{kann} die Zeit
+nicht ohne Weiteres zur Observablen machen, ohne ihre Stabilität zu
+opfern.
+
+Zwei Anmerkungen ordnen das Argument für den Fortgang der Arbeit ein.
+Erstens zum Status des Arguments selbst: Pauli hat es in einer Fußnote
+festgehalten, nicht als strenge Beweisführung ausgearbeitet. Der
+Schluss von $[\hat{T}, H] = i$ auf ein unbeschränktes Spektrum setzt
+Eigenschaften voraus --- Selbstadjungiertheit, geeignete
+Definitionsbereiche ---, die die Fußnote nicht mitliefert, und wie weit
+das Argument in voller Strenge trägt, wird in der Literatur bis heute
+diskutiert \cite{LeonMaccone2017}\pruefen. Das schwächt seine Rolle
+hier nicht: Es bleibt der Grund, warum der externe Zeitparameter der
+Quantenmechanik kein Zufall ist. Es heißt aber, dass das Argument
+gegen eine \emph{bestimmte} Forderung gerichtet ist --- die
+kontinuierliche kanonische Vertauschungsrelation bei nach unten
+beschränktem Spektrum --- und Konstruktionen, die eine dieser
+Voraussetzungen aufgeben, nicht als Schlupfloch, sondern als der
+naheliegende nächste Schritt zu lesen sind. Die zyklische Uhr des
+Rechenteils mit ihrem endlichen Spektrum und ihrer nur modulo einer
+Periode definierten Zeit ist genau eine solche Konstruktion
+(Abschnitt~\ref{sec:uhr}). Zweitens verschärft das Argument den
+Konflikt mit der Relativitätstheorie: Die eine Theorie macht die Zeit
+dynamisch und lokal, die andere kann sie nicht einmal zur Observablen
+erheben. Wer beide Theorien vereinigen will, muss diese Kluft
+überbrücken --- die historisch ersten Versuche dazu sind Gegenstand des
+nächsten Kapitels.

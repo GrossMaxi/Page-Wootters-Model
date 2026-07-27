@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Pakete -------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{hyperref}
+
+% --- Metadaten ----------------------------------------------------------
+\title{Emergente Zeit im Page--Wootters-Modell\\
+       \large Ein endlichdimensionales Spielzeugmodell}
+\author{paw-zeit}
+\date{\today}
+
+% Abkürzung für den Gesamt-Ket im Uhr-System-Raum.
+\newcommand{\dket}[1]{|#1\rangle\!\rangle}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Der Page--Wootters-Mechanismus erklärt die Entstehung von Zeit in einem
+quantenmechanischen Universum, dessen Gesamtzustand die zeitlose
+Zwangsbedingung $H_\text{ges}\dket{\Psi}=0$ erfüllt --- das
+endlichdimensionale Analogon der Wheeler--DeWitt-Gleichung. Zeit ist dabei
+nicht fundamental, sondern eine Korrelation zwischen einem Uhr-Teilsystem und
+dem beobachteten System. Dieses Dokument fasst den Formalismus zusammen, wie
+ihn das Paket \texttt{paw-zeit} numerisch umsetzt.
+\end{abstract}
+
+\section{Das zeitlose Universum}
+Wir betrachten den Produkt-Hilbertraum
+$\mathcal{H} = \mathcal{H}_\text{Uhr}\otimes\mathcal{H}_\text{Sys}$ mit dem
+nicht wechselwirkenden Gesamt-Hamiltonoperator
+\begin{equation}
+  H_\text{ges} = H_\text{Uhr}\otimes\mathbb{1} + \mathbb{1}\otimes H_\text{Sys}.
+\end{equation}
+Physikalisch erlaubt sind ausschließlich Zustände im Kern der
+Zwangsbedingung,
+\begin{equation}
+  H_\text{ges}\dket{\Psi} = 0.
+  \label{eq:constraint}
+\end{equation}
+Ein solcher Zustand entwickelt sich in keiner äußeren Zeit --- das Universum
+ist \emph{statisch}.
+
+\section{Die zyklische Uhr}
+Die Uhr besitzt $d$ Energieniveaus mit dem diskreten Hamiltonoperator
+$H_\text{Uhr} = \omega\sum_{n=0}^{d-1} n\,\dyad{n}$. Die Zeigerstellungen sind
+die Fourier-Transformierten der Energiebasis,
+\begin{equation}
+  \ket{t_k} = \frac{1}{\sqrt{d}}\sum_{n=0}^{d-1}
+              e^{-2\pi i\, k n/d}\,\ket{n},
+  \qquad t_k = k\,\frac{2\pi}{\omega d}.
+\end{equation}
+Energie und Zeit bilden ein kanonisch konjugiertes Paar; die Zyklizität
+umgeht das Pauli-Theorem, das einen selbstadjungierten Zeitoperator bei
+nach unten beschränktem kontinuierlichem Spektrum ausschließt.
+
+\section{Verlaufszustand und Konditionierung}
+Die Lösung von \eqref{eq:constraint} ist der \emph{Verlaufszustand}
+\begin{equation}
+  \dket{\Psi} = \frac{1}{\sqrt{d}}\sum_{k=0}^{d-1}
+                \ket{t_k}\otimes e^{-i H_\text{Sys} t_k}\ket{\psi_0},
+\end{equation}
+der exakt im Kern liegt, sofern das Spektrum von $H_\text{Sys}$ mit der Uhr
+kommensurabel ist ($-E_j/\omega \in \{0,\dots,d-1\}$). Die Zeitentwicklung
+gewinnt man durch \emph{Konditionierung} auf eine Zeigerstellung:
+\begin{equation}
+  \ket{\psi(t_k)} = \bra{t_k}\!\dket{\Psi}
+                  = e^{-i H_\text{Sys} t_k}\ket{\psi_0}.
+\end{equation}
+Damit erfüllt $\ket{\psi(t_k)}$ die gewöhnliche Schrödinger-Gleichung
+$i\,\partial_t\ket{\psi} = H_\text{Sys}\ket{\psi}$ --- obwohl der
+Gesamtzustand $\dket{\Psi}$ zeitlos ist. Zeit emergiert allein aus den
+Korrelationen zwischen Uhr und System.
+
+\section{Numerische Umsetzung}
+Das Paket \texttt{paw-zeit} realisiert diese Konstruktion mit reinem NumPy:
+\texttt{operators} (Pauli-Matrizen, Tensorprodukt), \texttt{clock} (zyklische
+Uhr), \texttt{constraint} (Aufbau von $H_\text{ges}$, Kernbestimmung,
+Verlaufszustand) und \texttt{conditioning} (Projektion, Erwartungswerte).
+Das beiliegende Notebook zeigt die aus einem statischen Zustand emergierende
+Rabi-Oszillation eines Qubits.
+
+\end{document}

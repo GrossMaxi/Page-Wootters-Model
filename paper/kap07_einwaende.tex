@@ -1,0 +1,110 @@
+% =====================================================================
+% Kapitel 7 — Bekannte Einwände
+% Rohentwurf. Alle Referenzen dieses Kapitels (Kuchař, GLM, Moreva,
+% Isham) sind verifiziert (2026-07-25). Die Darstellung der
+% Kuchař-Kritik und der GLM-Antwort ist bewusst vorsichtig gehalten
+% (Konjunktiv), da diese Arbeit die Debatte nicht entscheidet.
+% =====================================================================
+\chapter{Bekannte Einwände}
+\label{kap:einwaende}
+
+Der Page--Wootters-Mechanismus ist seit seiner Formulierung
+grundsätzlicher Kritik ausgesetzt. Wer auf ihm aufbaut, muss sagen
+können, welche Einwände bestehen, wie darauf geantwortet wurde --- und
+was davon eine numerische Untersuchung wie die vorliegende überhaupt
+berührt.
+
+% ---------------------------------------------------------------------
+\section{Kuchařs Einwand: zwei Zeiten, falsche Propagatoren}
+\label{sec:kuchar}
+
+Die einflussreichste Kritik stammt von Kuchař
+\cite{Kuchar1992}\beleg. Ihr Kern betrifft Messungen zu \emph{zwei}
+Zeitpunkten. Die bedingten Wahrscheinlichkeiten des
+Page--Wootters-Schemas beantworten Fragen der Form \glqq Was findet man
+am System, wenn die Uhr $t$ zeigt?\grqq{} --- Fragen zu \emph{einem}
+Zeitpunkt. Die Quantenmechanik macht aber auch Aussagen über
+Korrelationen zwischen aufeinanderfolgenden Messungen: erst $a$ zur
+Zeit $t_1$, dann $b$ zur Zeit $t_2$, zusammengefasst im Propagator der
+Theorie. Kuchařs Analyse zufolge liefert die naive Übertragung des
+Konditionierungsrezepts auf solche Zwei-Zeiten-Fragen nicht die
+Propagatoren der gewöhnlichen Quantenmechanik --- die Konstruktion
+reproduziere, so der Einwand, zwar Zustände zu einzelnen Uhrzeiten,
+aber nicht die volle zeitliche Struktur der Theorie.
+
+Das Gewicht dieses Einwands liegt darin, dass er nicht ein Detail,
+sondern die Interpretation des gesamten Schemas trifft: Eine
+Rekonstruktion der Zeit, die nur Ein-Zeit-Aussagen richtig macht, wäre
+keine Rekonstruktion der Dynamik.
+
+% ---------------------------------------------------------------------
+\section{Die Antwort von Giovannetti, Lloyd und Maccone}
+\label{sec:glm}
+
+Eine vielbeachtete Antwort gaben Giovannetti, Lloyd und Maccone
+\cite{GLM2015}\beleg. Ihr Ausgangspunkt ist, dass die naive
+Zwei-Zeiten-Konditionierung die Messung selbst falsch modelliert: Eine
+Messung zur Zeit $t_1$ ist ein physikalischer Vorgang, der Spuren
+hinterlässt. Modelliert man die erste Messung explizit --- etwa, indem
+ihr Ergebnis in einem Speichersystem verschränkt abgelegt wird --- und
+konditioniert erst dann auf die spätere Uhrzeit, so ergäben sich nach
+ihrer Analyse die korrekten Propagatoren der gewöhnlichen
+Quantenmechanik; der Widerspruch löse sich auf, sobald
+Zwei-Zeiten-Fragen als Fragen an \emph{Aufzeichnungen} innerhalb des
+statischen Zustands gestellt werden. In derselben Arbeit wird der
+Mechanismus zudem so reformuliert, dass er dem Experiment zugänglich
+ist; die in Kapitel~\ref{kap:relational} erwähnte Demonstration von
+Moreva und Mitarbeitern \cite{Moreva2014} steht in diesem
+Umfeld.\beleg
+
+Ob diese Antwort den Einwand vollständig ausräumt, wird in der
+Literatur weiterhin diskutiert; die vorliegende Arbeit bezieht dazu
+keine Position. Festzuhalten ist der Stand: Es existiert ein
+ausgearbeiteter Vorschlag, wie Zwei-Zeiten-Größen im
+Page--Wootters-Rahmen korrekt zu behandeln wären, und er verlangt mehr
+Struktur als die bloße Konditionierung --- nämlich ein Modell des
+Messvorgangs selbst.
+
+% ---------------------------------------------------------------------
+\section{Das Uhrenwahl-Problem}
+\label{sec:uhrenwahl}
+
+Ein zweiter Einwand ist unabhängig vom ersten und bis heute nicht
+ausgeräumt: Die Aufteilung des Universums in \glqq Uhr\grqq{} und
+\glqq Rest\grqq{} ist nicht vorgegeben. Verschiedene Wahlen des
+Uhr-Teilsystems führen im Allgemeinen zu verschiedenen emergenten
+Dynamiken, und der Formalismus selbst zeichnet keine Wahl aus. Damit
+verschiebt sich die Frage: Statt \glqq Woher kommt die Zeit?\grqq{}
+heißt es nun \glqq Woher kommt die richtige Uhr?\grqq{} --- eine
+Variante dessen, was in der Literatur seit Kuchař und Isham als
+Vielwahl-Problem (\emph{multiple choice problem}) geführt wird
+\cite{Kuchar1992}\cite{Isham1993}\beleg. Denkbare Antworten
+--- etwa dass sich brauchbare Uhren durch ihre Kopplungsstruktur oder
+Dekohärenzeigenschaften auszeichnen ließen --- bleiben
+Forschungsprogramm.
+
+% ---------------------------------------------------------------------
+\section{Was diese Arbeit davon prüft --- und was nicht}
+\label{sec:einwaende-standpunkt}
+
+Die vorliegende Arbeit entscheidet keine dieser Debatten. Ihre
+Rechnungen bewegen sich vollständig im Ein-Zeit-Sektor des Schemas:
+konditionierte Zustände zu einzelnen Uhrzeiten und deren Vergleich mit
+der Schrödinger-Lösung (Kapitel~\ref{kap:emergente-dynamik}). Der
+Kuchař-Einwand und die GLM-Antwort betreffen Fragen, die dieses Modell
+gar nicht stellt; das Uhrenwahl-Problem wird durch die Modellwahl ---
+\emph{eine} fest gewählte Uhr --- schlicht umgangen und in Kapitel~\ref{kap:grenzen}
+als Grenze ausgewiesen.
+
+Was der numerische Teil stattdessen beiträgt, ist ein Teilaspekt, der
+in der Debatte oft nur behauptet wird: die \emph{Robustheit} des
+Mechanismus. Dass ein statischer Zustand exakt dann eine
+Schrödinger-Dynamik trägt, wenn Uhr und System kommensurabel sind, ist
+Algebra (Kapitel~\ref{kap:modell}); wie sich die Konstruktion
+\emph{abseits} des exakten Punkts verhält --- ob sie kollabiert oder
+kontrolliert degradiert ---, ist eine quantitative Frage, die sich am
+endlichdimensionalen Modell sauber beantworten lässt
+(Kapitel~\ref{kap:verstimmung} und \ref{kap:resonanzen}). In diesem
+Sinn ist der Rechenteil kein Beitrag zur Verteidigung des Schemas
+gegen seine Kritiker, sondern eine Vermessung des Terrains, auf dem
+die Debatte stattfindet.

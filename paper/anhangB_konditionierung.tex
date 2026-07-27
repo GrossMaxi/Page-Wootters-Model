@@ -1,0 +1,100 @@
+% =====================================================================
+% Anhang B — Herleitung der Konditionierungsformel
+% Rohentwurf. Elementare Herleitung der beiden Aussagen, die Kap. 8.4
+% verwendet: (B.1) Reshape-Formel des partiellen Skalarprodukts,
+% (B.2) Konditionierung des Verlaufszustands ergibt die
+% Schrödinger-Entwicklung. Gedeckt durch conditioning.py und die
+% Kronecker-Konvention aus 2.1.
+% =====================================================================
+\chapter{Herleitung der Konditionierungsformel}
+\label{anh:konditionierung}
+
+Dieser Anhang leitet die beiden Aussagen elementar her, auf denen der
+Rechenweg der Konditionierung (Abschnitt~\ref{sec:konditionierung})
+beruht. Verwendet werden nur die Kronecker-Konvention
+\eqref{eq:kronecker-konvention} und die Orthonormalität der Zeitbasis.
+
+\section*{B.1 Das partielle Skalarprodukt als Matrixoperation}
+
+Zu zeigen ist, dass die in Abschnitt~\ref{sec:konditionierung}
+angegebene Rechenvorschrift \eqref{eq:rechenweg} das partielle
+Skalarprodukt \eqref{eq:konditionierung} exakt wiedergibt.
+
+Sei $\dket{\Psi} \in \mathbb{C}^{d \cdot d_S}$ ein Zustand des
+Uhr-System-Raums. Nach der Kronecker-Konvention
+\eqref{eq:kronecker-konvention} trägt seine Komponente mit dem Index
+$m \cdot d_S + j$ den Uhrindex $m$ und den Systemindex $j$; in der
+Produktbasis geschrieben ist also
+\begin{equation}
+  \dket{\Psi} = \sum_{m=0}^{d-1} \sum_{j=0}^{d_S-1}
+    \Psi_{m \cdot d_S + j}\; \ket{m} \otimes \ket{j}.
+  \label{eq:anhB-entwicklung}
+\end{equation}
+Der bedingte Zustand ist definiert als
+$\ket{\psi(t_k)} = (\bra{t_k} \otimes \id)\,\dket{\Psi}$. Wendet man
+diesen Operator auf \eqref{eq:anhB-entwicklung} an, so wirkt
+$\bra{t_k}$ nur auf den Uhrfaktor und $\id$ lässt den Systemfaktor
+unverändert:
+\begin{equation}
+  \ket{\psi(t_k)}
+  = \sum_{m,j} \Psi_{m \cdot d_S + j}\; \braket{t_k}{m}\, \ket{j}.
+  \label{eq:anhB-zwischenschritt}
+\end{equation}
+Die $j$-te Komponente ist damit
+\begin{equation}
+  \psi(t_k)_j
+  = \sum_{m=0}^{d-1} \braket{t_k}{m}\; \Psi_{m \cdot d_S + j}
+  = \sum_{m=0}^{d-1} \overline{(t_k)_m}\; \Psi_{m \cdot d_S + j},
+  \qquad j = 0, \dots, d_S - 1,
+  \label{eq:anhB-komponenten}
+\end{equation}
+denn $\braket{t_k}{m} = \overline{\braket{m}{t_k}} =
+\overline{(t_k)_m}$ mit den Komponenten
+$(t_k)_m = e^{-2\pi i k m/d}/\sqrt{d}$ des Zeitzustands
+\eqref{eq:zeitbasis}; der Querstrich bezeichnet die komplexe
+Konjugation.
+
+Der letzte Schritt ist reine Umbenennung: Liest man den
+Koeffizientenvektor per \emph{reshape} als $d \times d_S$-Matrix
+$\Psi_{m,j} \equiv \Psi_{m \cdot d_S + j}$ (Zeile = Uhr, Spalte =
+System) --- was die Kronecker-Konvention gerade erlaubt, weil der
+Uhrindex langsam und der Systemindex schnell läuft ---, so ist
+\eqref{eq:anhB-komponenten} genau das Produkt der konjugierten
+Zeitzustands-Zeile mit dieser Matrix:
+\begin{equation}
+  \ket{\psi(t_k)} = \overline{t_k}^{\,\top} \Psi.
+  \label{eq:anhB-reshape}
+\end{equation}
+Das ist die Formel \eqref{eq:rechenweg} und exakt die Implementierung
+der Funktion \texttt{condition\_\allowbreak on\_clock}
+(Anhang~\ref{anh:code}):
+Der Zustandsvektor wird zu einer Matrix umgruppiert und der Uhranteil
+mit $\bra{t_k}$ kontrahiert. Genähert wird an keiner Stelle;
+\emph{reshape} ändert keine einzige Komponente, nur ihre Indizierung.
+
+\section*{B.2 Konditionierung des Verlaufszustands}
+
+Der Verlaufszustand \eqref{eq:historystate} ist
+$\dket{\Psi} = \tfrac{1}{\sqrt{d}} \sum_{l=0}^{d-1} \ket{t_l} \otimes
+e^{-i \HSys t_l} \ket{\psi_0}$. Anwenden von
+$\bra{t_k} \otimes \id$ und Linearität ergeben
+\begin{equation}
+  \ket{\psi(t_k)}
+  = \frac{1}{\sqrt{d}} \sum_{l=0}^{d-1}
+    \braket{t_k}{t_l}\; e^{-i \HSys t_l} \ket{\psi_0}
+  = \frac{1}{\sqrt{d}} \sum_{l=0}^{d-1}
+    \delta_{kl}\; e^{-i \HSys t_l} \ket{\psi_0}
+  = \frac{1}{\sqrt{d}}\, e^{-i \HSys t_k} \ket{\psi_0},
+  \label{eq:anhB-historystate}
+\end{equation}
+wobei im zweiten Schritt allein die Orthonormalität
+$\braket{t_k}{t_l} = \delta_{kl}$ der Zeitbasis eingeht. Bis auf die
+konstante Norm $1/\sqrt{d}$ --- deren Betragsquadrat die
+Uhr"=Ablesewahrscheinlichkeit $p(t_k) = 1/d$ ist
+(Gl.~\eqref{eq:uhrwahrscheinlichkeit}) --- ist der bedingte Zustand
+also exakt die Schrödinger-Entwicklung des Anfangszustands zur Zeit
+$t_k$. Die Vorzeichenkonvention der Zeitbasis geht dabei über die
+Definition des Verlaufszustands ein; dass sie auch beim
+\emph{unabhängig} bestimmten Kernzustand das richtige Vorzeichen
+liefert, zeigt die Energiebasis-Rechnung in
+Gl.~\eqref{eq:emergenz-energiebasis}.

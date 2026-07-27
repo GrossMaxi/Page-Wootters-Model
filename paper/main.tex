@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{report}
+
+% --- Pakete -------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+% Dirac-Notation (bewusst ohne das Paket `physics`, um portabel zu bleiben):
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+
+\graphicspath{{figures/}}
+
+% --- Umbruch ------------------------------------------------------------
+% Zusätzlicher Dehnraum im letzten Umbruchdurchgang. Entschärft die
+% meisten Overfull-Boxen, ohne den Text global aufzulockern (\sloppy).
+\emergencystretch=3em
+% Lange deutsche Komposita, die TeX nicht von allein trennt. Wörter mit
+% explizitem Bindestrich werden sonst gar nicht mehr getrennt.
+\hyphenation{Uhr-Ab-le-se-wahr-schein-lich-kei-ten
+             Ab-le-se-wahr-schein-lich-kei-ten
+             Kom-men-su-ra-bi-li-täts-be-din-gung
+             Zeit-ent-wick-lungs-ope-ra-tor
+             Wohl-de-fi-niert-heits-pro-ble-me}
+
+% --- Eigene Befehle -----------------------------------------------------
+% Doppel-Ket für Zustände im Gesamtraum H_Uhr (x) H_Sys.
+\newcommand{\dket}[1]{|#1\rangle\!\rangle}
+% Marker für noch nicht verifizierte Referenzen.
+\newcommand{\pruefen}{\textcolor{red}{\textbf{[PRÜFEN]}}}
+% Marker für Inhaltsbehauptungen über noch nicht gelesene Quellen:
+% die Referenz existiert (verifiziert), aber die Aussage über ihren
+% Inhalt ist noch nicht am Text der Quelle geprüft.
+\newcommand{\beleg}{\textcolor{orange}{\textbf{[BELEG]}}}
+% Kurzschreibweisen
+\newcommand{\Hges}{H_{\mathrm{ges}}}
+\newcommand{\HUhr}{H_{\mathrm{Uhr}}}
+\newcommand{\HSys}{H_{\mathrm{Sys}}}
+\newcommand{\id}{\mathbb{1}}
+
+% --- Metadaten ----------------------------------------------------------
+\title{Emergente Zeit im Page--Wootters-Modell\\
+       \large Reproduktion und numerische Robustheitsstudien}
+\author{Maximilian Groß}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% ======================================================================
+% Teil I — Warum die Frage überhaupt entsteht
+% ======================================================================
+\part{Warum die Frage überhaupt entsteht}
+\include{kap01_einleitung}
+\include{kap02_zwei_theorien}
+\include{kap03_kaluza_klein}
+\include{kap04_quantisierung}
+
+% ======================================================================
+% Teil II — Das Problem der Zeit und der PaW-Ausweg
+% ======================================================================
+\part{Das Problem der Zeit und der Page--Wootters-Ausweg}
+\include{kap05_wheeler_dewitt}
+\include{kap06_relationaler_ausweg}
+\include{kap07_einwaende}
+
+% ======================================================================
+% Teil III — Eigene Rechnung
+% ======================================================================
+\part{Eigene Rechnung}
+\include{kap08_modell}
+\include{kap09_emergente_dynamik}
+\include{kap10_verstimmung}
+\include{kap11_resonanzen}
+
+% ======================================================================
+% Teil IV — Einordnung
+% ======================================================================
+\part{Einordnung}
+\include{kap12_negativbefunde}
+\include{kap13_grenzen}
+\include{kap14_ausblick}
+
+% ======================================================================
+% Anhang
+% ======================================================================
+\appendix
+% Anhangordnung nach erster Erwähnung im Text (Beschluss 2026-07-25):
+% A Qubit (2.1), B Konditionierungsformel (8.4), C Code, D Parameter.
+\include{anhangA_qubit}
+\include{anhangB_konditionierung}
+\include{anhangC_code}
+\include{anhangD_parameter}
+
+% ======================================================================
+% Literatur
+% ======================================================================
+\begin{thebibliography}{99}
+% Verfahren: Neue Referenzen tragen \pruefen plus Kommentar, was genau
+% unsicher ist, bis der Autor sie verifiziert hat.
+% Extern verifiziert am 2026-07-25 (alle Angaben bestätigt/vervollständigt):
+% ADM1962, DeWitt1967, Wheeler1968, PageWootters1983, Wootters1984,
+% Rovelli1991, Kuchar1992, Isham1993, Rovelli1996, Moreva2014, GLM2015.
+
+\bibitem{Kaluza1921}
+Th.~Kaluza,
+\emph{Zum Unitätsproblem der Physik},
+Sitzungsber.\ Preuss.\ Akad.\ Wiss.\ Berlin (Math.\ Phys.\ Kl.),
+966--972 (1921). Freie englische Übersetzung: arXiv:1803.08616.
+
+\bibitem{Klein1926}
+O.~Klein,
+\emph{Quantentheorie und fünfdimensionale Relativitätstheorie},
+Z.\ Phys.\ \textbf{37}(12), 895--906 (1926), DOI 10.1007/BF01397481.
+
+\bibitem{KleinNature1926}
+O.~Klein,
+\emph{The Atomicity of Electricity as a Quantum Theory Law},
+Nature \textbf{118}, 516 (1926).
+
+\bibitem{tHooftVeltman1974}
+G.~'t~Hooft und M.~Veltman,
+\emph{One-loop divergencies in the theory of gravitation},
+Ann.\ Inst.\ H.\ Poincaré Phys.\ Théor.\ A\textbf{20}, 69--94 (1974).
+
+\bibitem{GoroffSagnotti1986}
+M.~H. Goroff und A.~Sagnotti,
+\emph{The ultraviolet behavior of Einstein gravity},
+Nucl.\ Phys.\ B\textbf{266}, 709--736 (1986). Vorangegangene
+Kurzmitteilung: \emph{Quantum gravity at two loops}, Phys.\ Lett.\
+B\textbf{160}, 81--86 (1985).
+
+\bibitem{vandeVen1992}
+A.~E.~M. van de Ven,
+\emph{Two loop quantum gravity},
+Nucl.\ Phys.\ B\textbf{378}, 309--366 (1992). \pruefen
+% Vom Autor vorgeschlagen, aber noch nicht selbst geprüft.
+
+\bibitem{ADM1962}
+R.~Arnowitt, S.~Deser und C.~W. Misner,
+\emph{The Dynamics of General Relativity},
+in: L.~Witten (Hrsg.), \emph{Gravitation: An Introduction to Current
+Research}, Wiley, New York (1962), S.~227--265. Nachdruck: Gen.\ Rel.\
+Grav.\ \textbf{40}, 1997--2027 (2008), arXiv:gr-qc/0405109.
+
+\bibitem{DeWitt1967}
+B.~S. DeWitt,
+\emph{Quantum Theory of Gravity. I. The Canonical Theory},
+Phys.\ Rev.\ \textbf{160}, 1113--1148 (1967).
+
+\bibitem{Wheeler1968}
+J.~A. Wheeler,
+\emph{Superspace and the Nature of Quantum Geometrodynamics},
+in: C.~M. DeWitt und J.~A. Wheeler (Hrsg.), \emph{Battelle Rencontres:
+1967 Lectures in Mathematics and Physics}, W.~A. Benjamin, New York
+(1968), S.~242--307.
+
+\bibitem{PageWootters1983}
+D.~N. Page und W.~K. Wootters,
+\emph{Evolution without evolution: Dynamics described by stationary
+observables},
+Phys.\ Rev.\ D \textbf{27}, 2885--2892 (1983).
+
+\bibitem{Wootters1984}
+W.~K. Wootters,
+\emph{``Time'' replaced by quantum correlations},
+Int.\ J.\ Theor.\ Phys.\ \textbf{23}, 701--711 (1984).
+
+\bibitem{Rovelli1991}
+C.~Rovelli,
+\emph{Time in quantum gravity: An hypothesis},
+Phys.\ Rev.\ D \textbf{43}, 442--456 (1991).
+
+\bibitem{Kuchar1992}
+K.~V. Kuchař,
+\emph{Time and Interpretations of Quantum Gravity},
+in: G.~Kunstatter, D.~E. Vincent und J.~G. Williams (Hrsg.),
+Proceedings of the 4th Canadian Conference on General Relativity and
+Relativistic Astrophysics, World Scientific, Singapur (1992),
+S.~211--314. Nachdruck: Int.\ J.\ Mod.\ Phys.\ D \textbf{20},
+Suppl.~1, 3--86 (2011), DOI 10.1142/S0218271811019347.
+
+\bibitem{Isham1993}
+C.~J. Isham,
+\emph{Canonical Quantum Gravity and the Problem of Time},
+in: L.~A. Ibort und M.~A. Rodríguez (Hrsg.), \emph{Integrable Systems,
+Quantum Groups, and Quantum Field Theories}, NATO ASI Series C,
+Bd.~409, Kluwer, Dordrecht (1993), S.~157--287; auch
+arXiv:gr-qc/9210011.
+
+\bibitem{Rovelli1996}
+C.~Rovelli,
+\emph{Relational Quantum Mechanics},
+Int.\ J.\ Theor.\ Phys.\ \textbf{35}(8), 1637--1678 (1996),
+DOI 10.1007/BF02302261.
+
+\bibitem{Moreva2014}
+E.~Moreva, G.~Brida, M.~Gramegna, V.~Giovannetti, L.~Maccone und
+M.~Genovese,
+\emph{Time from quantum entanglement: An experimental illustration},
+Phys.\ Rev.\ A \textbf{89}, 052122 (2014); auch arXiv:1310.4691.
+
+\bibitem{GLM2015}
+V.~Giovannetti, S.~Lloyd und L.~Maccone,
+\emph{Quantum time},
+Phys.\ Rev.\ D \textbf{92}, 045033 (2015).
+
+\bibitem{LeonMaccone2017}
+J.~León und L.~Maccone,
+\emph{The Pauli objection},
+Found.\ Phys.\ \textbf{47}, 1597 (2017). \pruefen
+% Startseite 1597 verifiziert (2026-07-25); Heftnummer und
+% Endseite noch offen — [PRÜFEN] bleibt.
+
+\bibitem{Pauli1933}
+W.~Pauli,
+\emph{Die allgemeinen Prinzipien der Wellenmechanik},
+in: \emph{Handbuch der Physik}, 2.~Auflage, Hrsg. H.~Geiger und
+K.~Scheel, Bd.~XXIV/1 (Bd.~24, 1.~Teil: Quantentheorie, Hrsg.
+A.~Smekal), Springer, Berlin (1933), S.~83--272. Nachdrucke:
+\emph{Handbuch der Physik / Encyclopedia of Physics}, Bd.~V/1, Hrsg.
+S.~Flügge, Springer (1958), S.~1--168; Neuausgabe hrsg. N.~Straumann,
+Springer (1990); englische Übersetzung \emph{General Principles of
+Quantum Mechanics}, übers. P.~Achuthan und K.~Venkatesan, Springer
+(1980).
+% Verifiziert (2026-07-25). Bewusst KEINE Seitenzahl für die
+% Zeitoperator-Fußnote: ausgabenabhängig, nicht verifiziert.
+
+% Sakurai/Napolitano und MTW entfernt (2026-07-25): vom Autor nicht
+% gelesen; Qubit-Tatsachen jetzt über Anhang C hergeleitet, ART-Aussage
+% in 2.2 mit TODO [BELEG] markiert. Wieder aufnehmen erst mit einer
+% tatsächlich benutzten Ausgabe.
+
+\end{thebibliography}
+
+\end{document}

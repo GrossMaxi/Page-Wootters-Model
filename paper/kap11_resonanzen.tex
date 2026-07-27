@@ -1,0 +1,144 @@
+% =====================================================================
+% Kapitel 11 — Resonanzstruktur
+% Rohentwurf. Alle Zahlen wörtlich aus ERGEBNISSE.md (Notebook 03, Teil 2).
+% Abbildung: figures/03_resonanzen.png (= "Abbildung 3" der Gliederung).
+% Vorgabe (Review-Beschluss): 2,220e-16 bei m=3 NICHT als Genauigkeit berichten,
+% sondern als Gitterartefakt erklären (399 durch 3 teilbar). Belastbare
+% Aussage für alle m gleichlautend: bestätigt bis zur Auflösungsgrenze
+% des Scans (halbe Gitterweite, etwa 2,5e-3).
+% =====================================================================
+\chapter{Resonanzstruktur}
+\label{kap:resonanzen}
+
+Am oberen Rand des Verstimmungs-Scans in Kapitel~\ref{kap:verstimmung}
+brachen beide Fehlermaße nahe $\delta = 1$ scharf ein. Dieses Kapitel
+macht aus der Beobachtung eine Vorhersage --- wo Resonanzen liegen
+müssen und wo sie ausbleiben müssen --- und prüft beide Teile numerisch.
+
+% ---------------------------------------------------------------------
+\section{Die Vorhersage}
+\label{sec:resonanz-vorhersage}
+
+Die Parametrisierung \eqref{eq:verstimmungs-parametrisierung} setzt die
+untere Systemenergie auf $E_1(\delta) = -\omega m (1+\delta)$. Nach der
+Kommensurabilitätsbedingung \eqref{eq:kommensurabilitaet} ist das
+Spektrum genau dann wieder kommensurabel, wenn $-E_1/\omega = m(1+\delta)$
+eine der Uhr-Quantenzahlen ist, also $m(1+\delta) = k$ mit ganzzahligem
+$k$. Auflösen nach $\delta$ ergibt die Resonanzpositionen
+\begin{equation}
+  \delta_k = \frac{k}{m} - 1, \qquad k \in \mathbb{N}_0.
+  \label{eq:resonanzformel}
+\end{equation}
+An diesen Punkten sollte die Infidelität der konditionierten Dynamik
+einbrechen, denn dort existiert wieder ein exakter Kernzustand mit
+Schrödinger-Dynamik. Die Vorhersage hat aber einen zweiten, ebenso
+prüfbaren Teil: Die Uhr besitzt nur die Niveaus $0, \omega, \dots,
+(d-1)\,\omega$. Ein Partnerniveau für $E_1$ existiert deshalb nur für
+\begin{equation}
+  k \leq d - 1.
+  \label{eq:gueltigkeitsgrenze}
+\end{equation}
+Für $k > d-1$ liegt der formale Resonanzpunkt \eqref{eq:resonanzformel}
+zwar im Scanbereich, aber die Uhr kann die Energie nicht kompensieren
+--- dort darf \emph{kein} Einbruch auftreten. Positionen \emph{und}
+Fehlstellen zusammen machen die Vorhersage falsifizierbar: Ein Dip am
+falschen Ort oder ein fehlender Dip am richtigen widerlegte das
+Abzählargument aus Abschnitt~\ref{sec:kommensurabilitaet}.
+
+% ---------------------------------------------------------------------
+\section{Aufbau des Scans}
+\label{sec:resonanz-aufbau}
+
+Der Scan verläuft linear über $\delta \in [0, 2]$ mit $400$ Punkten,
+also der Gitterweite $h = 5{,}013 \times 10^{-3}$; Uhrdimension und
+Anfangszustand sind wie in Kapitel~\ref{kap:verstimmung} ($d = 8$,
+$\ket{\psi_0} = (\ket{0} + \ket{1})/\sqrt{2}$, $\omega = 1{,}0$).
+Untersucht werden die Ordnungen $m = 1, 2, 3$; im Scanbereich liegen
+damit die Kandidaten $k = m, \dots, 3m$, von denen bei $d = 8$ für
+$m = 3$ die beiden letzten ($k = 8, 9$, also $\delta = 1{,}667$ und
+$2{,}000$) kein Uhr-Partnerniveau mehr besitzen. Für jedes $\delta$ wird
+die maximale Infidelität wie in Kapitel~\ref{kap:verstimmung} über den
+Beinahe-Kern berechnet. Die numerischen Resonanzpositionen werden als
+lokale Minima der Infidelitätskurve unterhalb der Schwelle $10^{-2}$
+bestimmt; liegen zwei benachbarte Gitterpunkte gleich tief --- das
+passiert, wenn eine Resonanz exakt zwischen zwei Gitterpunkte fällt ---,
+werden sie zu einem Treffer zusammengefasst und über ihren Mittelpunkt
+lokalisiert. Dieses Detail der Auswertung wird in
+Abschnitt~\ref{sec:gitterartefakt} noch wichtig.
+
+% ---------------------------------------------------------------------
+\section{Ergebnis}
+\label{sec:resonanz-ergebnis}
+
+Abbildung~\ref{fig:resonanzen} zeigt die Infidelität über dem linearen
+$\delta$-Raster für alle drei Ordnungen, zusammen mit den vorhergesagten
+Positionen. Das Ergebnis lautet für alle drei Ordnungen gleich, und es
+hat drei Teile. Erstens: Jede vorhergesagte auflösbare Resonanz ---
+$\delta = 0, 1, 2$ für $m = 1$, die Vielfachen von $1/2$ für $m = 2$,
+die Vielfachen von $1/3$ bis einschließlich $\delta = 4/3$
+($k = 7 = d-1$) für $m = 3$ --- wird als Einbruch gefunden, und zwar
+innerhalb der Auflösungsgrenze des Scans von einer halben Gitterweite,
+also etwa $2{,}5 \times 10^{-3}$. Eine feinere Ortsaussage gibt der Scan
+prinzipiell nicht her; die nominellen Abweichungen der einzelnen
+Ordnungen messen Gitterlage und Erkennungsheuristik, nicht Physik, und
+werden deshalb nicht einzeln berichtet
+(Abschnitt~\ref{sec:gitterartefakt}). Zweitens die Fehlstellen: An den
+partnerlosen Positionen $\delta = 1{,}667$ und $2{,}000$ ($k = 8, 9 >
+d-1$) bleibt die Kurve für $m = 3$ flach auf ihrem $O(1)$-Untergrund ---
+wie vorhergesagt tritt kein Einbruch auf. Die Grenze
+\eqref{eq:gueltigkeitsgrenze} ist damit nicht nur ein Abzählargument,
+sondern numerisch sichtbar.
+
+Drittens die Gegenprobe, ohne die die in
+Abschnitt~\ref{sec:resonanz-vorhersage} beanspruchte Falsifizierbarkeit
+nur behauptet wäre: Eine eigene Auswertung (Skript
+\texttt{05\_resonanz\_checks.py}, Anhang~\ref{anh:code}) prüft, ob der Scan lokale
+Minima unterhalb der Detektionsschwelle an \emph{nicht} vorhergesagten
+Positionen enthält. Das Ergebnis: Für $m = 1$ werden $3$ Einbrüche
+gefunden bei $3$ auflösbaren Vorhersagen, für $m = 2$ und $m = 3$
+jeweils $5$ bei $5$ --- in keinem Fall ein falsch-positiver Einbruch
+weiter als eine halbe Gitterweite von jeder Vorhersage entfernt. Die
+Dips erschöpfen sich also vollständig in der Vorhersage
+\eqref{eq:resonanzformel}: kein Einbruch am falschen Ort, kein
+fehlender am richtigen.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{03_resonanzen.png}
+  \caption{Resonanzstruktur der emergenten Zeit ($d = 8$). Maximale
+    Infidelität über der Verstimmung $\delta$ für $m = 1, 2, 3$ (von
+    oben nach unten, logarithmische Ordinate). Durchgezogene vertikale
+    Linien: vorhergesagte Resonanzen $\delta = k/m - 1$ mit
+    Uhr-Partner ($k \leq d-1$); gestrichelte Linien: formale
+    Resonanzpunkte ohne Uhr-Partner ($k > d-1$), an denen kein Einbruch
+    auftritt --- sichtbar im untersten Panel bei $\delta = 1{,}667$ und
+    $2{,}000$.}
+  \label{fig:resonanzen}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Ein Gitterartefakt bei \texorpdfstring{$m = 3$}{m = 3}}
+\label{sec:gitterartefakt}
+
+Die Rohausgabe der Resonanzstudie meldet für $m = 3$ eine maximale
+Abweichung von etwa $2 \times 10^{-16}$ --- das Maschinenepsilon, also
+scheinbar eine um dreizehn Größenordnungen bessere Lokalisierung als
+bei $m = 1$. Dieser Wert ist keine Genauigkeit des Scans, sondern das
+Zusammenspiel zweier Artefaktquellen. Die erste ist die
+\emph{Gitterlage}: Bei $h = 2/399$ und $399$ teilbar durch $3$ fallen
+die $m = 3$-Resonanzen entweder exakt auf einen Gitterpunkt (etwa
+$\delta = 2/3$ auf Index $133$) oder exakt mittig zwischen zwei
+($\delta = 1/3$ auf Index $66{,}5$). Die zweite ist die
+\emph{Detektionsheuristik}: Das Zusammenfassen zweier Nachbarpunkte zum
+Mittelpunkt setzt bitgenau gleiche Infidelitätswerte voraus --- ob zwei
+mathematisch gleiche Nachbarn auch numerisch bitgleich sind,
+entscheidet Rundungsrauschen auf der Ebene der letzten Binärstelle. Dass
+dies keine stabile Eigenschaft ist, zeigt der Umgebungsvergleich in
+ERGEBNISSE.md: Dieselbe Rechnung findet den $\delta = 1/3$-Dip je nach
+NumPy- und BLAS-Version exakt bei $1/3$ oder eine halbe Gitterweite
+daneben --- und auch die ebenfalls exakt mittige $m = 1$-Resonanz bei
+$\delta = 1$ clustert gerade \emph{nicht}. Die scheinbare
+$m = 3$-Exaktheit ist also Rundungsglück auf einem günstig liegenden
+Gitter. Belastbar bleibt allein die einheitliche Aussage des vorigen
+Abschnitts: bestätigt bis zur halben Gitterweite, für alle $m$
+gleichermaßen.

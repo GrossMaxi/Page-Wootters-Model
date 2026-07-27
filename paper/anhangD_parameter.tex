@@ -1,0 +1,72 @@
+% =====================================================================
+% Anhang D — Verweistabelle Läufe / Parameter / Ausgaben
+% Überarbeitet 2026-07-25 (Beschluss): KEINE numerischen Werte mehr.
+% Grund: Zahlen doppelt zu führen (hier und in ERGEBNISSE.md) erzeugt
+% Divergenz, sobald ein Lauf wiederholt wird; die Zielrechner-Läufe
+% stehen noch aus. ERGEBNISSE.md ist die einzige Quelle.
+% =====================================================================
+\chapter{Verzeichnis der Läufe}
+\label{anh:parameter}
+
+Dieser Anhang ordnet zu: welcher Lauf zu welchem Skript gehört, wo
+seine Parameter und Ausgaben dokumentiert sind und in welchem Kapitel
+die Ergebnisse ausgewertet werden. Er enthält bewusst \emph{keine}
+Zahlenwerte --- Parametersätze und numerische Ausgaben stehen
+ausschließlich in der Datei \texttt{ERGEBNISSE.md} des Repositoriums,
+die für diese Arbeit die einzige Quelle numerischer Werte ist. Diese
+Trennung ist Absicht: Werden Läufe wiederholt, muss nur eine Datei
+nachgeführt werden, und Text und Quelle können nicht auseinanderlaufen.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.6cm}p{3.6cm}p{2.9cm}c@{}}
+\toprule
+Lauf & Skript / Notebook & Abschnitt in
+\texttt{ERGEBNISSE.md} & Kap. \\
+\midrule
+Lauf 1 (Rabi) &
+\texttt{01\_emergente\_\newline zeit.ipynb} &
+Notebook 01 &
+\ref{kap:emergente-dynamik} \\[2pt]
+
+Lauf 2 (Präzession) &
+\texttt{02\_vergleich.py} &
+Notebook 02 &
+\ref{kap:emergente-dynamik} \\[2pt]
+
+Verstimmungs-Scan &
+\texttt{03\_verstimmung\newline .py}, \texttt{main()} &
+Notebook 03, Teil 1 &
+\ref{kap:verstimmung} \\[2pt]
+
+Resonanzstudie &
+\texttt{03\_verstimmung\newline .py}, \texttt{resonance\_\newline study} &
+Notebook 03, Teil 2 &
+\ref{kap:resonanzen} \\[2pt]
+
+(C)-Scan &
+\texttt{03\_verstimmung\newline .py}, \texttt{c\_scan\_\newline partnerlos} &
+Notebook 03, Nachtrag &
+\ref{kap:negativbefunde} \\[2pt]
+
+Residuen-Nachtrag &
+\texttt{04\_residuen.py} &
+Notebook 04 &
+\ref{kap:emergente-dynamik} \\[2pt]
+
+Clustering-Diagnose, Falsifikations-prüfung &
+\texttt{05\_resonanz\_\newline checks.py} &
+Notebook 05 &
+\ref{kap:resonanzen} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Die Kommandos zur Ausführung stehen in
+Anhang~\ref{anh:code}; die Module, aus denen die Skripte ihre
+Bausteine beziehen, sind dort ebenfalls verzeichnet. Zu beachten ist
+der dort genannte Vorbehalt: Größen am numerischen Rundungsboden
+reproduzieren sich nur in ihrer Größenordnung, und die in
+\texttt{ERGEBNISSE.\allowbreak md} vermerkten Umgebungen gehören deshalb zu
+den
+Werten dazu.
